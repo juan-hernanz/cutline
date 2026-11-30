@@ -1,0 +1,300 @@
+{
+  "boot": {
+    "starting": "Starting",
+    "graphBuilt": "Graph built in {secs} s",
+    "reopened": "Reopened from local storage in {ms} ms",
+    "p": {
+      "engine": "Starting the Relate engine (WebAssembly)",
+      "schema": "Creating schema, constraints and vector index",
+      "download": "Downloading the 2023 trade tables",
+      "embed": "Embedding {n} products into the vector index",
+      "wire": "Wiring {n} / {total} trade relationships",
+      "derive": "Materialising the Country → Product layer",
+      "reopen": "Reopening the graph from local storage"
+    }
+  },
+  "modes": {
+    "attack": "Cut a supplier",
+    "defend": "My exposure",
+    "strait": "Close a strait"
+  },
+  "header": {
+    "if": "If",
+    "stopsExporting": "stops exporting",
+    "chooseWhat": "Now choose what",
+    "howExposed": "How exposed is",
+    "toSingleSupplier": "to a single supplier?",
+    "sever": "SEVER",
+    "scan": "SCAN",
+    "relateConsole": "Cypher console: run your own queries against the graph",
+    "edges": "k edges",
+    "countryPlaceholder": "a country",
+    "tagline": "Trade-dependency analysis · HS4 · 2023",
+    "straitPre": "What if",
+    "straitPost": "closes?",
+    "close": "CLOSE"
+  },
+  "search": {
+    "placeholder": "type a product…",
+    "placeholderSemantic": "e.g. \"inside a smartphone\"",
+    "semanticMatches": "Semantic matches",
+    "keywordMatches": "Keyword matches",
+    "topProducts": "What {country} sells",
+    "pickProduct": "Pick a product",
+    "graphAggregate": "graph aggregate",
+    "vectorGraph": "vector + graph join",
+    "fulltext": "fulltext + graph",
+    "searching": "Searching the graph…",
+    "noMatch": "No match: try another word",
+    "importers": "{n} importers",
+    "embargoMeta": "total embargo: every product line"
+  },
+  "radar": {
+    "title": "Chokepoint radar",
+    "subtitle": "Where the world is one cut away from crisis",
+    "toggle": "Toggle radar",
+    "scanned": "Suppliers that over half of their customers can't live without. Click one to cut it.",
+    "mostMoney": "Most $ at stake",
+    "mostHostages": "Most hostages (≥80%)",
+    "countries": "countries ≥50% dependent",
+    "hostage": "≥80%",
+    "dependent": "dependent",
+    "cut": "CUT ✕",
+    "more": "Show more"
+  },
+  "impact": {
+    "severed": "Severed",
+    "everything": "Everything",
+    "totalEmbargo": "Total embargo",
+    "computed": "computed in {ms} ms inside the browser",
+    "trade": "Trade severed",
+    "worldImports": "of world imports of this product",
+    "acrossSuppliers": "across {count} supplier relationships",
+    "countriesHit": "Countries hit",
+    "crippled": "lose more than half their supply",
+    "productLines": "product lines lose >50% of supply",
+    "noPlanB": "No plan B",
+    "importersNo": "importers with no other supplier in the data",
+    "mustRampUp": "Must ramp up",
+    "toCovers": "'s exports, to cover its share",
+    "noSubstitutes": "no substitutes",
+    "whoLosesSupply": "Who loses supply",
+    "whoHitHardest": "Who is hit hardest (share of all imports)",
+    "remaining": "Remaining suppliers:",
+    "wasSource": "was its #{rank} source · imports {usd} a year",
+    "noOtherSupplier": "No other supplier recorded: nothing left to fall back on.",
+    "secondOrder": "Second-order shock: who has to fill the gap",
+    "rerouted": "Lost volume is re-routed to each importer's remaining suppliers in proportion to what they sell it today. This is how much more each would have to export.",
+    "whoElseSells": "Who else sells this to the world",
+    "products": "Product lines that hurt most: click to zoom in",
+    "source": "Data source",
+    "showAll": "Show all {n} countries",
+    "showLess": "Show less",
+    "linesAffected": "{n} product lines affected · {c} lose >50% of supply",
+    "crippledOf": "{c}/{n} crippled",
+    "detail": "More detail",
+    "source_title": "Data source",
+    "rampSub": "{country}'s exports, to cover its share"
+  },
+  "defend": {
+    "exposure": "Exposure scan",
+    "singlePoints": "single points of failure",
+    "fragile": "Fragile product lines",
+    "eachHangs": "each one hangs on a single country",
+    "valueAtMercy": "Value at the mercy",
+    "alone": "alone holds {usd}",
+    "suppliers": "Suppliers who could hurt you most",
+    "showAll": "show all",
+    "lines": "lines",
+    "biggest": "Biggest single-supplier dependencies",
+    "simulate": "Simulate this supplier stopping ✕",
+    "nothing": "Nothing here. {country} either diversifies well or isn't a Comtrade reporter.",
+    "source": "Source: UN Comtrade 2023, imports as reported by each importer, HS 4-digit, top-10 suppliers per product. Shares measure dependence on imports, not on production. Re-exports (e.g. via Hong Kong or Singapore) are counted where they land.",
+    "rule": "One supplier covers ≥50% of imports",
+    "nothingCritical": "nothing critical found",
+    "title": "{country}'s single points of failure"
+  },
+  "legend": {
+    "attack": {
+      "before": "flow before the cut",
+      "lost": "supply lost",
+      "reroute": "re-routing / strain"
+    },
+    "defend": {
+      "in": "supply flowing in",
+      "critical": "single point of failure",
+      "country": "the country you are protecting"
+    },
+    "title": "Key"
+  },
+  "hints": {
+    "defend": "Pick a country (or click one on the map) to see which single suppliers it cannot live without",
+    "chooseCountry": "Click a country on the map, pick a threat from the radar, or try one of these",
+    "chooseProduct": "Press SEVER to cut {country}'s {product}",
+    "chooseWhat": "Now choose what {country} stops exporting"
+  },
+  "presets": {
+    "taiwan": "Taiwan · chips",
+    "russia": "Russia · wheat",
+    "saudi": "Saudi Arabia · crude oil",
+    "ukraine": "Ukraine · sunflower oil",
+    "china": "China · batteries",
+    "canada": "Canada · potash",
+    "india": "India · medicines",
+    "try": "Try:"
+  },
+  "console": {
+    "cypher": "Cypher Console",
+    "type": "Type a Cypher query…",
+    "examples": {
+      "hidden": "Hidden dependency (2 hops)",
+      "monopolists": "Monopolists",
+      "search": "Full-text search",
+      "schema": "Schema"
+    },
+    "execute": "Execute (⌘ + ↵)",
+    "clear": "Clear",
+    "run": "Run",
+    "title": "Relate console",
+    "subtitle": "a real graph database running in this tab",
+    "lastAction": "last action {ms} ms",
+    "stmt": "stmt {n}",
+    "running": "Running…",
+    "help": "Write any Cypher and press ⌘↵. The statements behind your last action are loaded on the left, with their parameters. Everything the map shows comes from statements like these.",
+    "rows": "{n} rows",
+    "showing": "(showing {n})"
+  },
+  "loader": {
+    "modelLoading": "Loading model",
+    "graphLoading": "Building graph",
+    "leaving": "Ready!",
+    "tagline": "What breaks if a country stops exporting something?",
+    "wasm": "WebAssembly graph engine",
+    "schema": "Schema + vector index",
+    "products": "1,233 products embedded",
+    "edges": "272k trade relationships wired",
+    "model": "Language model (MiniLM, 384-d)",
+    "footer": "Relate graph database · runs entirely in this browser tab · UN Comtrade 2023"
+  },
+  "steps": {
+    "country": "Choose a country",
+    "product": "Choose a product",
+    "sever": "Press SEVER",
+    "scan": "Press SCAN",
+    "strait": "Choose a strait",
+    "close": "Press CLOSE"
+  },
+  "titleBlock": {
+    "fig": "Fig. 1",
+    "figValue": "World trade dependency map",
+    "data": "Source",
+    "engine": "Engine",
+    "last": "Last query",
+    "edges": "edges",
+    "action": {
+      "Radar": "Radar",
+      "Scenario": "Scenario",
+      "Embargo": "Embargo",
+      "Exposure": "Exposure",
+      "Strait": "Strait"
+    }
+  },
+  "tip": {
+    "attackHit": "loses {share} of its supply · {usd}",
+    "attackHitNoAlt": "loses {share} of its supply · {usd} · no alternative",
+    "strain": "must raise exports by {pct} (+{usd}) to fill the gap",
+    "embargoHit": "loses {usd} ({share} of all imports) · {n} product lines >50%",
+    "epicenter": "the supplier that just went dark",
+    "defend": "{n} product lines depend on it ≥50% · {usd}",
+    "straitHit": "loses {usd} of imports through the strait ({share} of all) · {n} lines >50%",
+    "straitHitProduct": "depends {share} on this route · {usd}",
+    "trapped": "{usd} of its exports stuck behind the strait",
+    "clickDefend": "Click to scan its exposure",
+    "clickCut": "Click to cut this country instead",
+    "clickChoose": "Click to choose as the exporter",
+    "clickStrait": "Click to close this strait"
+  },
+  "straits": {
+    "hormuz": {
+      "name": "Strait of Hormuz",
+      "short": "Hormuz",
+      "desc": "The Persian Gulf's only exit to the sea: a fifth of the world's oil and much of its LNG.",
+      "caveat": "Counts all sea trade of Iraq, Kuwait, Qatar, Bahrain and Iran, plus the energy and petrochemical exports of Saudi Arabia and the UAE (both can partly bypass it by pipeline or through ports outside the Gulf). Imports into the inner Gulf states are cut too."
+    },
+    "redsea": {
+      "name": "Red Sea · Suez (Bab-el-Mandeb)",
+      "short": "Red Sea",
+      "desc": "The shortcut between Asia and Europe. Since the 2024 attacks most carriers sail around Africa instead.",
+      "caveat": "Counts all trade between Europe/the Mediterranean and East Asia, South Asia and the Gulf. Ships can sail around the Cape of Good Hope (10–14 extra days), so read this as trade exposed to delay and cost, not trade that disappears."
+    },
+    "malacca": {
+      "name": "Strait of Malacca",
+      "short": "Malacca",
+      "desc": "Between Malaysia and Sumatra: the main sea route between the Indian Ocean and East Asia.",
+      "caveat": "Counts trade between East Asia (China, Japan, Korea, Taiwan, Viet Nam…) and the Gulf, South Asia, Europe and Africa. Detours through the Sunda or Lombok straits exist but cost days. Singapore, Malaysia and Indonesia themselves are left out."
+    },
+    "bosporus": {
+      "name": "Bosporus · Turkish Straits",
+      "short": "Bosporus",
+      "desc": "The Black Sea's only exit: Ukrainian and Russian grain, fertiliser and oil.",
+      "caveat": "Counts all exports of Ukraine and Georgia; Russian grain, oilseeds, oil, fertiliser and steel; and Kazakh crude shipped from Novorossiysk. Trade with other Black Sea shores is excluded."
+    }
+  },
+  "strait": {
+    "closed": "Strait closed",
+    "routes": "{n} importer–product routes severed",
+    "blocked": "Trade blocked",
+    "importers": "{n} importing countries",
+    "hit": "Countries hit hard",
+    "hitSub": "lose ≥10% of all their imports",
+    "hitSubProduct": "lose ≥50% of their supply of it",
+    "lines": "Fragile product lines",
+    "linesSub": "importer–product pairs losing >50% of supply",
+    "trapped": "Biggest exporter trapped",
+    "trappedSub": "{country}, exports that cannot get out",
+    "whoSuffers": "Who suffers (share of all imports)",
+    "whoSuffersProduct": "Who depends on this route (share of supply)",
+    "whatStops": "What stops moving: click to zoom in",
+    "whose": "Whose exports are stuck behind it",
+    "allProducts": "← all goods",
+    "model": "How this is modelled",
+    "air": "Goods that mostly fly (gold, diamonds, chips, vaccines) are excluded. Pipelines and land routes are ignored, so this is an upper bound."
+  },
+  "why": {
+    "button": "Why a graph?",
+    "eyebrow": "Technical note 01",
+    "title": "Why does this need a graph database?",
+    "lead": "Chokepoint is about relationships: who supplies whom, with what, and how much of it. In a graph those relationships are stored as edges and the database walks them directly. Every question in this app is a path through the trade network, and Relate answers it in milliseconds inside this tab.",
+    "figCaption": "Fig. 2: The data model. Countries are nodes; each SUPPLIES edge carries the product (HS4) and the share of the importer's supply. The red dashed line is a dependency that no single table row shows.",
+    "figYou": "You",
+    "figHidden": "hidden dependency: 2 hops, no direct trade",
+    "sameInSql": "The same in SQL",
+    "runLive": "Run live",
+    "result": "{n} rows · {ms} ms in this tab",
+    "r1": {
+      "title": "Hidden dependencies are paths",
+      "body": "Who are the suppliers of the suppliers that sell chips to {country}? In Cypher, each hop is one more arrow. In SQL it is one more self-JOIN of a 272k-row table, and three hops get unreadable fast.",
+      "sqlNote": "Four JOINs for two hops. Every extra hop adds a self-JOIN on the same 272k-row table."
+    },
+    "r2": {
+      "title": "Meaning and structure in one query",
+      "body": "Search \"inside a smartphone\": the vector index finds products by meaning, and the same statement walks to which of them this country exports. Most stacks need a separate vector store and a round trip through application code.",
+      "sqlNote": "A separate vector database, application glue code, then SQL."
+    },
+    "r3": {
+      "title": "A strait is a set of edges",
+      "body": "Closing Hormuz means cutting every edge whose route crosses it: a pattern over where edges start and end, not over rows. The graph also counts an importer-product line as broken when several blocked suppliers together covered more than half of it."
+    },
+    "r4": {
+      "title": "Embedded, private, offline",
+      "body": "There is no server. Relate runs inside this tab, stores the graph in the browser's private file system (OPFS) and reopens it in seconds on the next visit. The data never leaves your machine.",
+      "wasm": "WebAssembly (WASM) is a compact binary format that browsers run at near-native speed. Relate is written in a systems language and compiled to WASM, so the same database engine that runs on a server runs here, in a background thread, without installing anything."
+    },
+    "vecQuery": "inside a smartphone",
+    "vecNote": "vector index + EXPORTS traversal for {country}",
+    "vecFallback": "model still loading: full-text fallback",
+    "openConsole": "Open the Cypher console",
+    "footer": "Every number in the app comes from statements like these. Open the console to read and edit them.",
+    "cached": "already computed this session, served from the worker cache"
+  }
+}

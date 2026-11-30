@@ -1,0 +1,304 @@
+{
+  "regions": {
+    "GULF_INNER": [
+      "IRQ",
+      "KWT",
+      "QAT",
+      "BHR",
+      "IRN"
+    ],
+    "GULF_PARTIAL": [
+      "SAU",
+      "ARE"
+    ],
+    "EAST_ASIA": [
+      "CHN",
+      "JPN",
+      "KOR",
+      "TWN",
+      "HKG",
+      "MAC",
+      "VNM",
+      "PHL",
+      "KHM",
+      "THA"
+    ],
+    "SOUTH_ASIA": [
+      "IND",
+      "PAK",
+      "BGD",
+      "LKA",
+      "NPL",
+      "MDV"
+    ],
+    "GULF_ALL": [
+      "IRQ",
+      "KWT",
+      "QAT",
+      "BHR",
+      "IRN",
+      "ARE",
+      "OMN"
+    ],
+    "EUROPE_MED": [
+      "AUT",
+      "BEL",
+      "BGR",
+      "HRV",
+      "CYP",
+      "CZE",
+      "DNK",
+      "EST",
+      "FIN",
+      "FRA",
+      "DEU",
+      "GRC",
+      "HUN",
+      "IRL",
+      "ITA",
+      "LVA",
+      "LTU",
+      "LUX",
+      "MLT",
+      "NLD",
+      "POL",
+      "PRT",
+      "ROU",
+      "SVK",
+      "SVN",
+      "ESP",
+      "SWE",
+      "GBR",
+      "NOR",
+      "CHE",
+      "ISL",
+      "TUR",
+      "SRB",
+      "ALB",
+      "MNE",
+      "MKD",
+      "BIH",
+      "ISR",
+      "LBN",
+      "MAR",
+      "TUN",
+      "DZA",
+      "LBY",
+      "UKR",
+      "MDA",
+      "BLR"
+    ],
+    "AFRICA_WEST_SOUTH": [
+      "NGA",
+      "GHA",
+      "CIV",
+      "SEN",
+      "CMR",
+      "AGO",
+      "ZAF",
+      "NAM",
+      "GAB",
+      "COG",
+      "COD",
+      "BEN",
+      "TGO",
+      "SLE",
+      "LBR",
+      "GIN",
+      "MRT"
+    ],
+    "BLACK_SEA_SHORE": [
+      "UKR",
+      "RUS",
+      "GEO",
+      "ROU",
+      "BGR",
+      "TUR",
+      "MDA"
+    ]
+  },
+  "straits": [
+    {
+      "id": "hormuz",
+      "lonlat": [
+        56.4,
+        26.5
+      ],
+      "dirs": [
+        {
+          "from": "GULF_INNER",
+          "to": null,
+          "notTo": "GULF_ALL",
+          "hs": null
+        },
+        {
+          "from": "GULF_PARTIAL",
+          "to": null,
+          "notTo": "GULF_ALL",
+          "hs": [
+            "2709",
+            "2710",
+            "2711",
+            "2901",
+            "2814",
+            "3102",
+            "3901",
+            "3902",
+            "7601"
+          ]
+        },
+        {
+          "from": null,
+          "to": "GULF_INNER",
+          "notFrom": "GULF_ALL",
+          "hs": null
+        }
+      ]
+    },
+    {
+      "id": "redsea",
+      "lonlat": [
+        43.4,
+        12.6
+      ],
+      "dirs": [
+        {
+          "from": "EAST_ASIA",
+          "to": "EUROPE_MED",
+          "hs": null
+        },
+        {
+          "from": "SOUTH_ASIA",
+          "to": "EUROPE_MED",
+          "hs": null
+        },
+        {
+          "from": "GULF_ALL",
+          "to": "EUROPE_MED",
+          "hs": null
+        },
+        {
+          "from": "EUROPE_MED",
+          "to": "EAST_ASIA",
+          "hs": null
+        },
+        {
+          "from": "EUROPE_MED",
+          "to": "SOUTH_ASIA",
+          "hs": null
+        },
+        {
+          "from": "EUROPE_MED",
+          "to": "GULF_ALL",
+          "hs": null
+        }
+      ]
+    },
+    {
+      "id": "malacca",
+      "lonlat": [
+        100.4,
+        3.2
+      ],
+      "dirs": [
+        {
+          "from": "GULF_ALL",
+          "to": "EAST_ASIA",
+          "hs": null
+        },
+        {
+          "from": [
+            "SAU"
+          ],
+          "to": "EAST_ASIA",
+          "hs": null
+        },
+        {
+          "from": "SOUTH_ASIA",
+          "to": "EAST_ASIA",
+          "hs": null
+        },
+        {
+          "from": "EUROPE_MED",
+          "to": "EAST_ASIA",
+          "hs": null
+        },
+        {
+          "from": "AFRICA_WEST_SOUTH",
+          "to": "EAST_ASIA",
+          "hs": null
+        },
+        {
+          "from": "EAST_ASIA",
+          "to": "GULF_ALL",
+          "hs": null
+        },
+        {
+          "from": "EAST_ASIA",
+          "to": "SOUTH_ASIA",
+          "hs": null
+        },
+        {
+          "from": "EAST_ASIA",
+          "to": "EUROPE_MED",
+          "hs": null
+        },
+        {
+          "from": "EAST_ASIA",
+          "to": "AFRICA_WEST_SOUTH",
+          "hs": null
+        }
+      ]
+    },
+    {
+      "id": "bosporus",
+      "lonlat": [
+        29.05,
+        41.1
+      ],
+      "dirs": [
+        {
+          "from": [
+            "UKR",
+            "GEO"
+          ],
+          "to": null,
+          "notTo": "BLACK_SEA_SHORE",
+          "hs": null
+        },
+        {
+          "from": [
+            "RUS"
+          ],
+          "to": null,
+          "notTo": "BLACK_SEA_SHORE",
+          "hs": [
+            "1001",
+            "1003",
+            "1005",
+            "1205",
+            "1206",
+            "1512",
+            "2709",
+            "2710",
+            "3102",
+            "3104",
+            "3105",
+            "7207",
+            "7208"
+          ]
+        },
+        {
+          "from": [
+            "KAZ"
+          ],
+          "to": null,
+          "notTo": "BLACK_SEA_SHORE",
+          "hs": [
+            "2709"
+          ]
+        }
+      ]
+    }
+  ]
+}

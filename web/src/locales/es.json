@@ -1,0 +1,300 @@
+{
+  "boot": {
+    "starting": "Iniciando",
+    "graphBuilt": "Grafo construido en {secs} s",
+    "reopened": "Reabierto desde almacenamiento local en {ms} ms",
+    "p": {
+      "engine": "Arrancando el motor Relate (WebAssembly)",
+      "schema": "Creando esquema, restricciones e índice vectorial",
+      "download": "Descargando las tablas comerciales de 2023",
+      "embed": "Vectorizando {n} productos en el índice",
+      "wire": "Conectando {n} / {total} relaciones comerciales",
+      "derive": "Materializando la capa País → Producto",
+      "reopen": "Reabriendo el grafo desde el almacenamiento local"
+    }
+  },
+  "modes": {
+    "attack": "Cortar proveedor",
+    "defend": "Mi exposición",
+    "strait": "Cerrar estrecho"
+  },
+  "header": {
+    "if": "Si",
+    "stopsExporting": "deja de exportar",
+    "chooseWhat": "Ahora elige qué",
+    "howExposed": "¿Cuán expuesto está",
+    "toSingleSupplier": "a un único proveedor?",
+    "sever": "CORTAR",
+    "scan": "ESCANEAR",
+    "relateConsole": "Consola Cypher: ejecuta tus propias consultas al grafo",
+    "edges": "k aristas",
+    "countryPlaceholder": "un país",
+    "tagline": "Análisis de dependencia comercial · HS4 · 2023",
+    "straitPre": "Si se cierra",
+    "straitPost": "",
+    "close": "CERRAR"
+  },
+  "search": {
+    "placeholder": "escribe un producto…",
+    "placeholderSemantic": "ej. \"dentro de un teléfono inteligente\"",
+    "semanticMatches": "Coincidencias semánticas",
+    "keywordMatches": "Coincidencias por palabras clave",
+    "topProducts": "Lo que {country} vende",
+    "pickProduct": "Elige un producto",
+    "graphAggregate": "agregación del grafo",
+    "vectorGraph": "vector + unión al grafo",
+    "fulltext": "búsqueda de texto + grafo",
+    "searching": "Buscando en el grafo…",
+    "noMatch": "Sin coincidencias: intenta otra palabra",
+    "importers": "{n} importadores",
+    "embargoMeta": "embargo total: todas las líneas de producto"
+  },
+  "radar": {
+    "title": "Radar de chokepoints",
+    "subtitle": "Dónde el mundo está a un corte de la crisis",
+    "toggle": "Alternar radar",
+    "scanned": "Proveedores de los que más de la mitad de sus clientes no pueden prescindir. Haz clic en uno para cortarlo.",
+    "mostMoney": "Más dinero en juego",
+    "mostHostages": "Más rehenes (≥80%)",
+    "countries": "países ≥50% dependientes",
+    "hostage": "≥80%",
+    "dependent": "dependiente",
+    "cut": "CORTAR ✕",
+    "more": "Ver más"
+  },
+  "impact": {
+    "severed": "Cortado",
+    "everything": "Todo",
+    "totalEmbargo": "Embargo total",
+    "computed": "calculado en {ms} ms dentro del navegador",
+    "trade": "Comercio cortado",
+    "worldImports": "del comercio mundial de este producto",
+    "acrossSuppliers": "en {count} relaciones de suministro",
+    "countriesHit": "Países afectados",
+    "crippled": "pierden más de la mitad de su suministro",
+    "productLines": "líneas de productos pierden >50% de suministro",
+    "noPlanB": "Sin plan B",
+    "importersNo": "importadores sin otro proveedor en los datos",
+    "mustRampUp": "Debe aumentar",
+    "toCovers": "'s exportaciones, para cubrir su participación",
+    "noSubstitutes": "sin sustitutos",
+    "whoLosesSupply": "Quién pierde suministro",
+    "whoHitHardest": "Quién es más afectado (participación de todas las importaciones)",
+    "remaining": "Proveedores restantes:",
+    "wasSource": "fue su fuente #{rank} · importa {usd} al año",
+    "noOtherSupplier": "Sin otro proveedor registrado: no hay alternativa.",
+    "secondOrder": "Choque de segundo orden: quién tiene que llenar el vacío",
+    "rerouted": "El volumen perdido se redirecciona a los proveedores restantes de cada importador en proporción a lo que les vende hoy. Esto es cuánto más tendría que exportar cada uno.",
+    "whoElseSells": "Quién más vende esto al mundo",
+    "products": "Líneas de productos que más duelen: haz clic para ampliar",
+    "source": "Fuente de datos",
+    "showAll": "Ver los {n} países",
+    "showLess": "Ver menos",
+    "linesAffected": "{n} líneas de producto afectadas · {c} pierden >50% del suministro",
+    "crippledOf": "{c}/{n} muy afectados",
+    "detail": "Más detalle",
+    "source_title": "Fuente de datos",
+    "rampSub": "exportaciones de {country} para cubrir el hueco"
+  },
+  "defend": {
+    "exposure": "Escaneo de exposición",
+    "singlePoints": "puntos únicos de falla",
+    "fragile": "Líneas de producto frágiles",
+    "eachHangs": "cada una depende de un único país",
+    "valueAtMercy": "Valor a merced",
+    "alone": "solo tiene {usd}",
+    "suppliers": "Proveedores que podrían dañarte más",
+    "showAll": "mostrar todos",
+    "lines": "líneas",
+    "biggest": "Las mayores dependencias de un único proveedor",
+    "simulate": "Simula que este proveedor se detiene ✕",
+    "nothing": "Nada aquí. {country} se diversifica bien o no es reportante de Comtrade.",
+    "source": "Fuente: UN Comtrade 2023, importaciones según lo informado por cada importador, HS 4 dígitos, top-10 proveedores por producto. Las participaciones miden dependencia de importaciones, no de producción. Las reexportaciones (ej. vía Hong Kong o Singapur) se cuentan donde desembarcan.",
+    "rule": "Un solo proveedor cubre ≥50% de las importaciones",
+    "nothingCritical": "nada crítico encontrado",
+    "title": "{country}: puntos únicos de fallo"
+  },
+  "legend": {
+    "attack": {
+      "before": "flujo antes del corte",
+      "lost": "suministro perdido",
+      "reroute": "redirección / tensión"
+    },
+    "defend": {
+      "in": "suministro que entra",
+      "critical": "punto único de falla",
+      "country": "el país que estás protegiendo"
+    },
+    "title": "Leyenda"
+  },
+  "hints": {
+    "defend": "Elige un país (o haz clic en uno en el mapa) para ver qué únicos proveedores no puede perder",
+    "chooseCountry": "Haz clic en un país en el mapa, elige una amenaza del radar, o prueba uno de estos",
+    "chooseProduct": "Presiona CORTAR para cortar {country}'s {product}",
+    "chooseWhat": "Ahora elige qué deja de exportar {country}"
+  },
+  "presets": {
+    "taiwan": "Taiwán · chips",
+    "russia": "Rusia · trigo",
+    "saudi": "Arabia Saudí · petróleo crudo",
+    "ukraine": "Ucrania · aceite de girasol",
+    "china": "China · baterías",
+    "canada": "Canadá · potasa",
+    "india": "India · medicinas",
+    "try": "Prueba:"
+  },
+  "console": {
+    "cypher": "Consola Cypher",
+    "type": "Escribe una consulta Cypher…",
+    "examples": {
+      "hidden": "Dependencia oculta (2 saltos)",
+      "monopolists": "Monopolios",
+      "search": "Búsqueda de texto",
+      "schema": "Esquema"
+    },
+    "execute": "Ejecutar (⌘ + ↵)",
+    "clear": "Limpiar",
+    "run": "Ejecutar",
+    "title": "Consola de Relate",
+    "subtitle": "una base de datos de grafos real funcionando en esta pestaña",
+    "lastAction": "última acción {ms} ms",
+    "stmt": "consulta {n}",
+    "running": "Ejecutando…",
+    "help": "Escribe cualquier consulta Cypher y pulsa ⌘↵. A la izquierda tienes las consultas de tu última acción, con sus parámetros. Todo lo que muestra el mapa sale de consultas como estas.",
+    "rows": "{n} filas",
+    "showing": "(mostrando {n})"
+  },
+  "loader": {
+    "modelLoading": "Cargando modelo",
+    "graphLoading": "Construyendo grafo",
+    "leaving": "¡Listo!",
+    "tagline": "¿Qué se rompe si un país deja de exportar algo?",
+    "wasm": "Motor de grafos en WebAssembly",
+    "schema": "Esquema + índice vectorial",
+    "products": "1.233 productos vectorizados",
+    "edges": "272k relaciones comerciales conectadas",
+    "model": "Modelo de lenguaje (MiniLM, 384-d)",
+    "footer": "Base de datos de grafos Relate · funciona entera en esta pestaña · UN Comtrade 2023"
+  },
+  "steps": {
+    "country": "Elige un país",
+    "product": "Elige un producto",
+    "sever": "Pulsa CORTAR",
+    "scan": "Pulsa ESCANEAR",
+    "strait": "Elige un estrecho",
+    "close": "Pulsa CERRAR"
+  },
+  "titleBlock": {
+    "fig": "Fig. 1",
+    "figValue": "Mapa de dependencia comercial",
+    "data": "Fuente",
+    "engine": "Motor",
+    "last": "Consulta",
+    "edges": "aristas",
+    "action": {
+      "Radar": "Radar",
+      "Scenario": "Escenario",
+      "Embargo": "Embargo",
+      "Exposure": "Exposición",
+      "Strait": "Estrecho"
+    }
+  },
+  "tip": {
+    "attackHit": "pierde el {share} de su suministro · {usd}",
+    "attackHitNoAlt": "pierde el {share} de su suministro · {usd} · sin alternativa",
+    "strain": "debe aumentar sus exportaciones un {pct} (+{usd}) para cubrir el hueco",
+    "embargoHit": "pierde {usd} ({share} de todas sus importaciones) · {n} líneas >50%",
+    "epicenter": "el proveedor que acaba de apagarse",
+    "defend": "{n} líneas de producto dependen ≥50% de él · {usd}",
+    "straitHit": "pierde {usd} de importaciones por el estrecho ({share} del total) · {n} líneas >50%",
+    "straitHitProduct": "depende un {share} de esta ruta · {usd}",
+    "trapped": "{usd} de sus exportaciones atrapadas tras el estrecho",
+    "clickDefend": "Haz clic para analizar su exposición",
+    "clickCut": "Haz clic para cortar este país",
+    "clickChoose": "Haz clic para elegirlo como exportador",
+    "clickStrait": "Haz clic para cerrar este estrecho"
+  },
+  "straits": {
+    "hormuz": {
+      "name": "Estrecho de Ormuz",
+      "short": "Ormuz",
+      "desc": "La única salida al mar del golfo Pérsico: una quinta parte del petróleo mundial y buena parte del GNL.",
+      "caveat": "Cuenta todo el comercio marítimo de Irak, Kuwait, Catar, Baréin e Irán, más las exportaciones energéticas y petroquímicas de Arabia Saudí y Emiratos (ambos pueden esquivarlo en parte con oleoductos o puertos fuera del Golfo). También se cortan las importaciones de los países del interior del Golfo."
+    },
+    "redsea": {
+      "name": "Mar Rojo · Suez (Bab el-Mandeb)",
+      "short": "Mar Rojo",
+      "desc": "El atajo entre Asia y Europa. Desde los ataques de 2024 la mayoría de navieras rodean África.",
+      "caveat": "Cuenta todo el comercio entre Europa/Mediterráneo y Asia oriental, Asia del Sur y el Golfo. Los barcos pueden rodear el cabo de Buena Esperanza (10–14 días más), así que léelo como comercio expuesto a retrasos y sobrecostes, no como comercio que desaparece."
+    },
+    "malacca": {
+      "name": "Estrecho de Malaca",
+      "short": "Malaca",
+      "desc": "Entre Malasia y Sumatra: la principal ruta marítima entre el océano Índico y Asia oriental.",
+      "caveat": "Cuenta el comercio entre Asia oriental (China, Japón, Corea, Taiwán, Vietnam…) y el Golfo, Asia del Sur, Europa y África. Hay desvíos por los estrechos de la Sonda o Lombok, pero cuestan días. Singapur, Malasia e Indonesia quedan fuera."
+    },
+    "bosporus": {
+      "name": "Bósforo · estrechos turcos",
+      "short": "Bósforo",
+      "desc": "La única salida del mar Negro: cereal, fertilizantes y petróleo de Ucrania y Rusia.",
+      "caveat": "Cuenta todas las exportaciones de Ucrania y Georgia; el cereal, las oleaginosas, el petróleo, los fertilizantes y el acero de Rusia; y el crudo kazajo que sale por Novorossiysk. Se excluye el comercio con otras costas del mar Negro."
+    }
+  },
+  "strait": {
+    "closed": "Estrecho cerrado",
+    "routes": "{n} rutas importador–producto cortadas",
+    "blocked": "Comercio bloqueado",
+    "importers": "{n} países importadores",
+    "hit": "Países muy afectados",
+    "hitSub": "pierden ≥10% de todas sus importaciones",
+    "hitSubProduct": "pierden ≥50% de su suministro de esto",
+    "lines": "Líneas de producto frágiles",
+    "linesSub": "pares país–producto que pierden >50% del suministro",
+    "trapped": "Mayor exportador atrapado",
+    "trappedSub": "{country}, exportaciones que no pueden salir",
+    "whoSuffers": "Quién lo sufre (parte de todas sus importaciones)",
+    "whoSuffersProduct": "Quién depende de esta ruta (parte del suministro)",
+    "whatStops": "Qué deja de pasar: haz clic para ampliar",
+    "whose": "Qué exportaciones quedan atrapadas",
+    "allProducts": "← todas las mercancías",
+    "model": "Cómo se modela",
+    "air": "Se excluyen los bienes que viajan sobre todo en avión (oro, diamantes, chips, vacunas). No se tienen en cuenta oleoductos ni rutas terrestres, así que es una cota superior."
+  },
+  "why": {
+    "button": "¿Por qué un grafo?",
+    "eyebrow": "Nota técnica 01",
+    "title": "¿Por qué hace falta una base de datos de grafos?",
+    "lead": "Chokepoint va de relaciones: quién suministra a quién, qué y cuánto. En un grafo esas relaciones se guardan como aristas y la base de datos las recorre directamente. Cada pregunta de esta app es un camino por la red comercial, y Relate la responde en milisegundos dentro de esta pestaña.",
+    "figCaption": "Fig. 2: El modelo de datos. Los países son nodos; cada arista SUPPLIES lleva el producto (HS4) y la parte del suministro del importador. La línea roja discontinua es una dependencia que ninguna fila de una tabla muestra por sí sola.",
+    "figYou": "Tú",
+    "figHidden": "dependencia oculta: 2 saltos, sin comercio directo",
+    "sameInSql": "Lo mismo en SQL",
+    "runLive": "Ejecutar en vivo",
+    "result": "{n} filas · {ms} ms en esta pestaña",
+    "r1": {
+      "title": "Las dependencias ocultas son caminos",
+      "body": "¿Quiénes son los proveedores de los proveedores que venden chips a {country}? En Cypher, cada salto es una flecha más. En SQL es otro auto-JOIN sobre una tabla de 272.000 filas, y con tres saltos se vuelve ilegible.",
+      "sqlNote": "Cuatro JOIN para dos saltos. Cada salto más añade otro auto-JOIN sobre la misma tabla de 272.000 filas."
+    },
+    "r2": {
+      "title": "Significado y estructura en una sola consulta",
+      "body": "Busca \"inside a smartphone\" (el modelo de lenguaje está en inglés): el índice vectorial encuentra productos por su significado y la misma consulta recorre cuáles de ellos exporta este país. La mayoría de sistemas necesitan una base vectorial aparte y un viaje de ida y vuelta por el código de la aplicación.",
+      "sqlNote": "Una base de datos vectorial aparte, código de pegamento en la aplicación y después SQL."
+    },
+    "r3": {
+      "title": "Un estrecho es un conjunto de aristas",
+      "body": "Cerrar Ormuz significa cortar cada arista cuya ruta lo atraviesa: un patrón sobre dónde empiezan y terminan las aristas, no sobre filas. El grafo además cuenta una línea país–producto como rota cuando varios proveedores bloqueados juntos cubrían más de la mitad."
+    },
+    "r4": {
+      "title": "Embebida, privada y sin conexión",
+      "body": "No hay servidor. Relate se ejecuta dentro de esta pestaña, guarda el grafo en el sistema de archivos privado del navegador (OPFS) y lo reabre en segundos en la siguiente visita. Los datos nunca salen de tu equipo.",
+      "wasm": "WebAssembly (WASM) es un formato binario compacto que los navegadores ejecutan casi a velocidad nativa. Relate está escrito en un lenguaje de sistemas y compilado a WASM, así que el mismo motor de base de datos que funcionaría en un servidor corre aquí, en un hilo en segundo plano, sin instalar nada."
+    },
+    "vecQuery": "inside a smartphone",
+    "vecNote": "índice vectorial + recorrido EXPORTS para {country}",
+    "vecFallback": "el modelo aún carga: búsqueda de texto completo",
+    "openConsole": "Abrir la consola Cypher",
+    "footer": "Cada número de la app sale de consultas como estas. Abre la consola para leerlas y editarlas.",
+    "cached": "ya calculado en esta sesión, servido desde la caché del worker"
+  }
+}

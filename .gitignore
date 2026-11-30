@@ -1,0 +1,20 @@
+data/raw/
+data/graph_full/
+*.rl
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+web/node_modules/
+web/dist/
+web/public/data/
+web/public/models/
+
+# UN Comtrade values (USD): local use only, never publish (see README "License guardrail")
+data/graph/
+
+# old copy of the web sources
+web-old-src-backup/
+
+.DS_Store
