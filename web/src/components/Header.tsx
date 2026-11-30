@@ -8,7 +8,7 @@ import { STRAITS, type StraitId } from '../lib/straits'
 
 export type Prod = { hs4: string; name: string }
 export type ProductChoice = Prod | 'all' | null
-export type Mode = 'attack' | 'defend' | 'strait'
+export type Mode = 'attack' | 'defend' | 'strait' | 'trace'
 
 type Props = {
   engine: Engine
@@ -28,6 +28,9 @@ type Props = {
   onWhy: () => void
   strait: StraitId | null
   setStrait: (id: StraitId) => void
+  tracePath: Country[]
+  onTraceAdd: (c: Country) => void
+  onTraceReset: () => void
 }
 
 function useClickOutside(ref: React.RefObject<HTMLElement | null>, fn: () => void) {
@@ -262,6 +265,7 @@ export default function Header(p: Props) {
   const { t, lang, setLang } = useI18n()
   const attack = p.mode === 'attack'
   const strait = p.mode === 'strait'
+  const trace = p.mode === 'trace'
   const canGo = strait ? !!p.strait : attack ? !!p.exporter && p.product !== null : !!p.exporter
   return (
     <header className="relative z-20 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-ink/20 bg-sheet/80 px-4 py-2.5">
@@ -274,8 +278,8 @@ export default function Header(p: Props) {
       </div>
 
       <div className="flex border border-ink/30 bg-sheet p-[2px] text-[12px]">
-        {(['attack', 'strait', 'defend'] as Mode[]).map((m) => (
-          <button key={m} onClick={() => p.setMode(m)} className={`px-3 py-1.5 font-medium transition ${p.mode === m ? (m === 'defend' ? 'bg-alive text-sheet' : 'bg-cut text-sheet') : 'text-mute hover:bg-ink/5 hover:text-text'}`}>
+        {(['attack', 'strait', 'defend', 'trace'] as Mode[]).map((m) => (
+          <button key={m} onClick={() => p.setMode(m)} className={`px-3 py-1.5 font-medium transition ${p.mode === m ? (m === 'defend' || m === 'trace' ? 'bg-alive text-sheet' : 'bg-cut text-sheet') : 'text-mute hover:bg-ink/5 hover:text-text'}`}>
             {t(`modes.${m}`)}
           </button>
         ))}
@@ -283,7 +287,35 @@ export default function Header(p: Props) {
 
       {/* the question, read as a sentence: its own row unless the screen is very wide */}
       <div className="order-last flex basis-full flex-wrap items-center gap-2 text-[14px] min-[1800px]:order-none min-[1800px]:basis-auto">
-        {strait ? (
+        {trace ? (
+          <>
+            <span className="font-serif italic text-mute">{t('header.tracePre')}</span>
+            {p.tracePath.map((c, i) => (
+              <span key={c.code} className="flex items-center gap-2">
+                {i > 0 && <span className="text-alive">→</span>}
+                <span className="flex h-[36px] items-center gap-1.5 border border-alive/50 bg-white px-2.5 text-[13.5px] font-medium">
+                  <span className="num grid h-[18px] w-[18px] place-items-center rounded-full bg-alive text-[10px] font-semibold text-sheet">{'ABC'[i]}</span>
+                  {shortCountryI18n(c.name, lang)}
+                </span>
+              </span>
+            ))}
+            {p.tracePath.length < 3 && (
+              <>
+                {p.tracePath.length > 0 && <span className="text-dim">→</span>}
+                <CountryBox
+                  key={p.tracePath.length}
+                  countries={p.countries}
+                  value={null}
+                  onChange={p.onTraceAdd}
+                  placeholder={t(['header.traceOrigin', 'header.traceDest', 'header.traceHop'][p.tracePath.length])}
+                />
+              </>
+            )}
+            {p.tracePath.length > 0 && (
+              <button onClick={p.onTraceReset} className="h-[36px] border border-ink/25 px-3 font-mono text-[11px] text-mute hover:border-ink/50 hover:text-text">{t('header.traceReset')}</button>
+            )}
+          </>
+        ) : strait ? (
           <>
             <span className="font-serif italic text-mute">{t('header.straitPre')}</span>
             <div className="flex border border-ink/30 bg-white">
@@ -306,7 +338,7 @@ export default function Header(p: Props) {
             <CountryBox countries={p.countries} value={p.exporter} onChange={p.setExporter} placeholder={t('header.countryPlaceholder')} />
           </>
         )}
-        {strait ? null : attack ? (
+        {strait || trace ? null : attack ? (
           <>
             <span className="font-serif italic text-mute">{t('header.stopsExporting')}</span>
             <ProductBox engine={p.engine} modelReady={p.modelReady} exporter={p.exporter} value={p.product} onChange={p.setProduct} onEnter={p.onSever} />
@@ -314,9 +346,9 @@ export default function Header(p: Props) {
         ) : (
           <span className="font-serif italic text-mute">{t('header.toSingleSupplier')}</span>
         )}
-        <button className="sever" disabled={!canGo || p.busy} onClick={p.onSever} style={attack ? undefined : { background: 'var(--color-alive)' }}>
+        {!trace && <button className="sever" disabled={!canGo || p.busy} onClick={p.onSever} style={attack ? undefined : { background: 'var(--color-alive)' }}>
           {p.busy ? '...' : strait ? t('header.close') : attack ? t('header.sever') : t('header.scan')}
-        </button>
+        </button>}
       </div>
 
       <div className="ml-auto flex items-center gap-2">

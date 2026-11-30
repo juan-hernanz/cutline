@@ -20,8 +20,11 @@ type Props = {
   scene: Scene
   onHover: (code: number | null, x: number, y: number) => void
   onPick: (code: number | null) => void
-  resetKey: number
+  /** countries that do not report imports to Comtrade: drawn stippled, the cartographer's "no data" */
+  noData?: Set<number>
   labelOf?: (name: string) => string
+  /** CSS class choosing the pointer for the current selection mode */
+  cursor?: string
 }
 
 type Arc = { ax: number; ay: number; cx: number; cy: number; bx: number; by: number }
@@ -32,6 +35,18 @@ const ease = (t: number) => 1 - Math.pow(1 - clamp(t), 3)
 function sev(_s: number, a: number) {
   // one hue (vermilion) for "supply lost"; severity is carried by opacity + hatching, ochre stays reserved for strain
   return `rgba(${RED},${a})`
+}
+
+/** Fine stipple: the cartographic convention for "no data". */
+function makeStipple(ctx: CanvasRenderingContext2D) {
+  const t = document.createElement('canvas')
+  t.width = 4
+  t.height = 4
+  const g = t.getContext('2d')!
+  g.fillStyle = `rgba(${INK},0.42)`
+  g.fillRect(0, 0, 1, 1)
+  g.fillRect(2, 2, 1, 1)
+  return ctx.createPattern(t, 'repeat')!
 }
 
 /** 45° hatching, the draughtsman's way of saying "this area is affected". */
@@ -75,20 +90,14 @@ const at = (g: Arc, u: number): [number, number] => {
   return [i * i * g.ax + 2 * i * u * g.cx + u * u * g.bx, i * i * g.ay + 2 * i * u * g.cy + u * u * g.by]
 }
 
-export default function MapCanvas({ geo, scene, onHover, onPick, resetKey, labelOf }: Props) {
+export default function MapCanvas({ geo, scene, onHover, onPick, labelOf, cursor = 'cur-target', noData }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const sceneRef = useRef(scene)
   sceneRef.current = scene
-  const cb = useRef({ onHover, onPick, labelOf })
-  cb.current = { onHover, onPick, labelOf }
-  const st = useRef({ k: 1, x: 0, y: 0, w: 1, h: 1, dpr: 1, sceneId: -1, t0: 0, hover: null as number | null, drag: null as null | { x: number; y: number; vx: number; vy: number; moved: boolean }, arcCache: new Map<string, Arc | null>() })
-
-  useEffect(() => {
-    st.current.k = 1
-    st.current.x = 0
-    st.current.y = 0
-  }, [resetKey])
+  const cb = useRef({ onHover, onPick, labelOf, noData })
+  cb.current = { onHover, onPick, labelOf, noData }
+  const st = useRef({ k: 1, x: 0, y: 0, w: 1, h: 1, dpr: 1, sceneId: -1, t0: 0, cur: null as Scene | null, prev: null as null | { scene: Scene; t0: number }, fade0: 0, hover: null as number | null, drag: null as null | { x: number; y: number; vx: number; vy: number; moved: boolean }, arcCache: new Map<string, Arc | null>() })
 
   useEffect(() => {
     const wrap = wrapRef.current!
@@ -96,25 +105,37 @@ export default function MapCanvas({ geo, scene, onHover, onPick, resetKey, label
     const ctx = canvas.getContext('2d')!
     const s = st.current
     let raf = 0
+    let started = false
     const hatchRed = makeHatch(ctx, RED, 0.75)
     const hatchInk = makeHatch(ctx, INK, 0.5, 4)
+    const stipple = makeStipple(ctx)
+    // the outgoing scene is rendered here and faded out over the incoming one
+    const off = document.createElement('canvas')
+    const offCtx = off.getContext('2d')!
 
     const resize = () => {
       const r = wrap.getBoundingClientRect()
       const w = Math.max(200, Math.floor(r.width))
       const h = Math.max(200, Math.floor(r.height))
+      if (w === s.w && h === s.h && canvas.width) return
+      // keep the user's zoom and pan when the layout changes (e.g. the result panel sliding in)
+      const sx = s.w > 1 ? w / s.w : 1
+      const sy = s.h > 1 ? h / s.h : 1
       s.dpr = Math.min(2, window.devicePixelRatio || 1)
       s.w = w
       s.h = h
       canvas.width = Math.floor(w * s.dpr)
       canvas.height = Math.floor(h * s.dpr)
+      off.width = canvas.width
+      off.height = canvas.height
       canvas.style.width = `${w}px`
       canvas.style.height = `${h}px`
       geo.fit(w, h)
       s.arcCache.clear()
-      s.k = 1
-      s.x = 0
-      s.y = 0
+      s.x *= sx
+      s.y *= sy
+      // resizing a canvas blanks it: repaint now instead of showing an empty frame until the next tick
+      if (started) render(performance.now())
     }
     const ro = new ResizeObserver(resize)
     ro.observe(wrap)
@@ -211,27 +232,45 @@ export default function MapCanvas({ geo, scene, onHover, onPick, resetKey, label
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
+      render(now)
+    }
+
+    function render(now: number) {
       const sc = sceneRef.current
       if (sc.id !== s.sceneId) {
+        // crossfade instead of a hard cut: keep the outgoing scene for a moment
+        if (s.cur) s.prev = { scene: s.cur, t0: s.t0 }
+        s.fade0 = now
         s.sceneId = sc.id
+        s.cur = sc
         s.t0 = now
-        s.arcCache.clear()
       }
+      s.cur = sc
       const t = (now - s.t0) / 1000
       const { k, dpr } = s
+      const view = () => [dpr * k, 0, 0, dpr * k, dpr * s.x, dpr * s.y] as const
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
-      ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * s.x, dpr * s.y)
+      ctx.setTransform(...view())
+      drawBase(ctx)
+      const f = (now - s.fade0) / 350
+      if (s.prev && f < 1) {
+        offCtx.setTransform(1, 0, 0, 1, 0, 0)
+        offCtx.clearRect(0, 0, off.width, off.height)
+        offCtx.setTransform(...view())
+        draw(offCtx, s.prev.scene, (now - s.prev.t0) / 1000, now / 1000)
+        ctx.setTransform(1, 0, 0, 1, 0, 0)
+        ctx.globalAlpha = 1 - ease(f)
+        ctx.drawImage(off, 0, 0)
+        ctx.globalAlpha = 1
+        ctx.setTransform(...view())
+      } else s.prev = null
       draw(ctx, sc, t, now / 1000)
     }
 
-    const draw = (c: CanvasRenderingContext2D, sc: Scene, t: number, clock: number) => {
+    /** Paper, graticule and land: identical in every scene, so it is never faded. */
+    const drawBase = (c: CanvasRenderingContext2D) => {
       const k = s.k
-      const attack = sc.mode === 'attack'
-      const armed = sc.mode === 'armed'
-      const epi = sc.epicenter
-
-      // sphere + graticule
       c.fillStyle = `rgba(${BLUE},0.045)`
       c.fill(geo.sphere)
       c.lineWidth = 0.5 / k
@@ -242,16 +281,26 @@ export default function MapCanvas({ geo, scene, onHover, onPick, resetKey, label
       c.lineWidth = 1 / k
       c.strokeStyle = `rgba(${INK},0.55)`
       c.stroke(geo.sphere)
-
-      // land
       c.lineWidth = 0.6 / k
+      const noData = cb.current.noData
       for (const [code, path] of geo.paths) {
         const known = code < 1e6
         c.fillStyle = known ? '#ece8dd' : '#f1eee6'
         c.strokeStyle = `rgba(${INK},0.32)`
         c.fill(path)
+        if (!known || noData?.has(code)) {
+          c.fillStyle = stipple
+          c.fill(path)
+        }
         c.stroke(path)
       }
+    }
+
+    const draw = (c: CanvasRenderingContext2D, sc: Scene, t: number, clock: number) => {
+      const k = s.k
+      const attack = sc.mode === 'attack'
+      const armed = sc.mode === 'armed'
+      const epi = sc.epicenter
 
       // hit fills
       for (const [code, sv] of sc.hits) {
@@ -341,9 +390,11 @@ export default function MapCanvas({ geo, scene, onHover, onPick, resetKey, label
         const path = geo.paths.get(epi)
         const xy = geo.xy(epi)
         const cut = attack && t > T_CUT
+        // no import data: nothing to charge up or scan, so no pulse, rings or target
+        const quiet = cb.current.noData?.has(epi) ?? false
         if (path) {
           if (!cut) {
-            const pulse = 0.5 + 0.5 * Math.sin(clock * 3)
+            const pulse = quiet ? 0 : 0.5 + 0.5 * Math.sin(clock * 3)
             c.fillStyle = `rgba(${BLUE},${0.12 + 0.08 * pulse})`
             c.fill(path)
             c.strokeStyle = `rgba(${BLUE},0.95)`
@@ -362,7 +413,9 @@ export default function MapCanvas({ geo, scene, onHover, onPick, resetKey, label
           c.stroke(path)
         }
         if (xy) {
-          if (armed || (attack && t < T_CUT)) {
+          if (quiet) {
+            // static marker: the outline only
+          } else if (armed || (attack && t < T_CUT)) {
             // charge-up: converging rings
             // draughtsman's target: crosshair + converging rings
             const R = 34 / k
@@ -433,6 +486,7 @@ export default function MapCanvas({ geo, scene, onHover, onPick, resetKey, label
       // idle: global threat beacons
       if (sc.mode === 'idle') {
         sc.threats.forEach((th, i) => {
+          if (cb.current.noData?.has(th.code)) return
           const xy = geo.xy(th.code)
           if (!xy) return
           const base = 2.5 + th.weight * 7
@@ -446,6 +500,44 @@ export default function MapCanvas({ geo, scene, onHover, onPick, resetKey, label
           c.beginPath()
           c.arc(xy[0], xy[1], (base + 26 * ph) / k, 0, 7)
           c.stroke()
+        })
+      }
+
+      // route mode: the clicked countries, each tagged with a drawing callout (A, B, C)
+      if (sc.path?.length) {
+        sc.path.forEach((code, i) => {
+          const path = geo.paths.get(code)
+          const xy = geo.xy(code)
+          const a = ease((t - i * 0.12) / 0.4)
+          if (path) {
+            c.fillStyle = `rgba(${BLUE},${0.16 * a})`
+            c.fill(path)
+            c.strokeStyle = `rgba(${BLUE},${0.95 * a})`
+            c.lineWidth = 1.4 / k
+            c.stroke(path)
+          }
+          if (!xy) return
+          const cx = xy[0] + 16 / k
+          const cy = xy[1] - 22 / k
+          c.strokeStyle = `rgba(${INK},${0.8 * a})`
+          c.lineWidth = 0.8 / k
+          c.beginPath()
+          c.moveTo(xy[0], xy[1])
+          c.lineTo(cx - 6 / k, cy + 6 / k)
+          c.stroke()
+          c.fillStyle = `rgba(${BLUE},${a})`
+          c.beginPath()
+          c.arc(cx, cy, 8.5 / k, 0, 7)
+          c.fill()
+          c.fillStyle = `rgba(${PAPER},${a})`
+          c.font = `600 ${10 / k}px "IBM Plex Mono", ui-monospace, monospace`
+          c.textAlign = 'center'
+          c.textBaseline = 'middle'
+          c.fillText('ABC'[i] ?? '', cx, cy + 0.5 / k)
+          c.fillStyle = `rgba(${INK},${a})`
+          c.beginPath()
+          c.arc(xy[0], xy[1], 2.2 / k, 0, 7)
+          c.fill()
         })
       }
 
@@ -555,6 +647,12 @@ export default function MapCanvas({ geo, scene, onHover, onPick, resetKey, label
         col = [176, 122, 18]
         dash = true
         speed = 0.3
+      } else if (a.kind === 'trace') {
+        const dt = t - 0.15 - a.order * 0.25
+        if (dt < 0) return
+        alpha = ease(dt / 0.5)
+        col = a.crit ? [176, 122, 18] : [31, 79, 130]
+        speed = 0.22
       } else {
         const dt = t - 0.1 - a.order * 0.02
         if (dt < 0) return
@@ -573,6 +671,21 @@ export default function MapCanvas({ geo, scene, onHover, onPick, resetKey, label
       c.quadraticCurveTo(g.cx, g.cy, g.bx, g.by)
       c.stroke()
       c.setLineDash([])
+
+      if (a.kind === 'trace') {
+        // arrowhead: the direction of trade is the whole point in route mode
+        const [hx, hy] = at(g, 0.9)
+        const [px, py] = at(g, 0.86)
+        const ang = Math.atan2(hy - py, hx - px)
+        const L = (7 + 4 * a.w) / k
+        c.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${alpha})`
+        c.beginPath()
+        c.moveTo(hx, hy)
+        c.lineTo(hx - L * Math.cos(ang - 0.4), hy - L * Math.sin(ang - 0.4))
+        c.lineTo(hx - L * Math.cos(ang + 0.4), hy - L * Math.sin(ang + 0.4))
+        c.closePath()
+        c.fill()
+      }
 
       if (!particles) return
       const n = 2 + Math.round(a.w * 4)
@@ -593,6 +706,7 @@ export default function MapCanvas({ geo, scene, onHover, onPick, resetKey, label
       }
     }
 
+    started = true
     raf = requestAnimationFrame(frame)
     return () => {
       cancelAnimationFrame(raf)
@@ -608,7 +722,7 @@ export default function MapCanvas({ geo, scene, onHover, onPick, resetKey, label
 
   return (
     <div ref={wrapRef} className="absolute inset-0">
-      <canvas ref={canvasRef} className="block touch-none cursor-crosshair" />
+      <canvas ref={canvasRef} className={`block touch-none ${cursor}`} />
     </div>
   )
 }

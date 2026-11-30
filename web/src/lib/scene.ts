@@ -1,10 +1,10 @@
-export type ArcKind = 'flow' | 'reroute' | 'defend'
+export type ArcKind = 'flow' | 'reroute' | 'defend' | 'trace'
 export type SceneArc = { from: number; to: number; w: number; kind: ArcKind; crit?: number; order: number }
 
 /** Everything the map needs to draw one moment: built by App from Relate results. */
 export type Scene = {
   id: number
-  mode: 'idle' | 'armed' | 'attack' | 'defend'
+  mode: 'idle' | 'armed' | 'attack' | 'defend' | 'trace'
   epicenter: number | null
   /** country → severity 0..1 (fill intensity) */
   hits: Map<number, number>
@@ -19,6 +19,8 @@ export type Scene = {
   markers?: number[]
   /** countries whose sea exports are trapped behind a closed strait */
   trapped?: Set<number>
+  /** route mode: the clicked countries in order (origin, destination, optional next hop) */
+  path?: number[]
 }
 
 export const emptyScene = (): Scene => ({

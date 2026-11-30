@@ -16,7 +16,8 @@
   "modes": {
     "attack": "Cut a supplier",
     "defend": "My exposure",
-    "strait": "Close a strait"
+    "strait": "Close a strait",
+    "trace": "Trace a route"
   },
   "header": {
     "if": "If",
@@ -32,7 +33,12 @@
     "tagline": "Trade-dependency analysis · HS4 · 2023",
     "straitPre": "What if",
     "straitPost": "closes?",
-    "close": "CLOSE"
+    "close": "CLOSE",
+    "tracePre": "Route:",
+    "traceOrigin": "origin country",
+    "traceDest": "destination",
+    "traceHop": "one more hop?",
+    "traceReset": "Reset"
   },
   "search": {
     "placeholder": "type a product…",
@@ -112,7 +118,9 @@
     "source": "Source: UN Comtrade 2023, imports as reported by each importer, HS 4-digit, top-10 suppliers per product. Shares measure dependence on imports, not on production. Re-exports (e.g. via Hong Kong or Singapore) are counted where they land.",
     "rule": "One supplier covers ≥50% of imports",
     "nothingCritical": "nothing critical found",
-    "title": "{country}'s single points of failure"
+    "title": "{country}'s single points of failure",
+    "noImportsTitle": "No import data.",
+    "noImportsBody": "{country} does not report its imports to Comtrade, so its dependence on suppliers cannot be measured here."
   },
   "legend": {
     "attack": {
@@ -125,7 +133,12 @@
       "critical": "single point of failure",
       "country": "the country you are protecting"
     },
-    "title": "Key"
+    "title": "Key",
+    "trace": {
+      "flow": "direction of trade",
+      "picked": "countries you clicked"
+    },
+    "noData": "No data"
   },
   "hints": {
     "defend": "Pick a country (or click one on the map) to see which single suppliers it cannot live without",
@@ -182,7 +195,10 @@
     "sever": "Press SEVER",
     "scan": "Press SCAN",
     "strait": "Choose a strait",
-    "close": "Press CLOSE"
+    "close": "Press CLOSE",
+    "origin": "Click the origin",
+    "dest": "Click the destination",
+    "hop": "Optional: one more hop"
   },
   "titleBlock": {
     "fig": "Fig. 1",
@@ -196,7 +212,8 @@
       "Scenario": "Scenario",
       "Embargo": "Embargo",
       "Exposure": "Exposure",
-      "Strait": "Strait"
+      "Strait": "Strait",
+      "Route": "Route"
     }
   },
   "tip": {
@@ -212,7 +229,15 @@
     "clickDefend": "Click to scan its exposure",
     "clickCut": "Click to cut this country instead",
     "clickChoose": "Click to choose as the exporter",
-    "clickStrait": "Click to close this strait"
+    "clickStrait": "Click to close this strait",
+    "traceOrigin": "Click to set as the origin",
+    "traceDest": "Click to set as the destination",
+    "traceHop": "Click to add one more hop",
+    "traceNew": "Click to start a new route",
+    "traceSells": "sells {usd} across {n} products on this route",
+    "traceBuys": "depends ≥50% on this supplier for {n} products",
+    "traceVia": "{usd} of its imports trace back to the origin ({n} products)",
+    "noData": "No import data: this country does not report its imports to Comtrade. It appears as a supplier, but what it buys is invisible here."
   },
   "straits": {
     "hormuz": {
@@ -296,5 +321,39 @@
     "openConsole": "Open the Cypher console",
     "footer": "Every number in the app comes from statements like these. Open the console to read and edit them.",
     "cached": "already computed this session, served from the worker cache"
+  },
+  "trace": {
+    "pairEyebrow": "Trade route",
+    "chainEyebrow": "Two-hop route",
+    "exports": "Exports on this route",
+    "products": "{n} products",
+    "backflow": "The other way",
+    "backflowSub": "{from} → {to}",
+    "critical": "Critical dependencies",
+    "criticalSub": "products where {from} supplies ≥50% of what {to} imports",
+    "firsts": "#1 supplier",
+    "firstsSub": "products where {from} is {to}'s largest supplier",
+    "list": "What {from} sells to {to}",
+    "none": "In this data {from} is not among the top-10 suppliers of {to} for any product.",
+    "showAll": "Show all {n} products",
+    "shareNote": "The % is the share of {to}'s imports of that product. Only products where the origin is one of the importer's top-10 suppliers are recorded.",
+    "addHopTitle": "Add a hop:",
+    "addHopBody": "click a third country to see what flows on from {b}, and how much of it starts here.",
+    "popHop": "← remove the last hop (back to {b})",
+    "chainProducts": "Products on the route",
+    "chainProductsSub": "flow {a} → {b} → {c}",
+    "via": "Traced back to the origin",
+    "viaSub": "of what {c} buys through this route can be attributed to {a}",
+    "chainLead": "Of what {c} buys from {b}, the biggest share that traces back to {a} is {product}: about {usd}.",
+    "chainList": "Products that flow along the whole route",
+    "viaShort": "via A",
+    "noneChain": "No product travels the whole route in this data.",
+    "showAllProducts": "Show all {n} products",
+    "viaNote": "\"via A\" = {a}'s share of {b}'s imports × what {c} buys from {b}. A proportional estimate: it assumes {b} re-sells its supply mix as it buys it.",
+    "receipt": "The Cypher your clicks wrote",
+    "openConsole": "open in console",
+    "backflowNone": "no recorded flows in this direction",
+    "noReporter": "No data: {to} does not report its imports to Comtrade, so what it buys is invisible here.",
+    "backflowNoData": "no data: {to} does not report its imports to Comtrade"
   }
 }

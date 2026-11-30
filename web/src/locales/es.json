@@ -16,7 +16,8 @@
   "modes": {
     "attack": "Cortar proveedor",
     "defend": "Mi exposición",
-    "strait": "Cerrar estrecho"
+    "strait": "Cerrar estrecho",
+    "trace": "Trazar ruta"
   },
   "header": {
     "if": "Si",
@@ -32,7 +33,12 @@
     "tagline": "Análisis de dependencia comercial · HS4 · 2023",
     "straitPre": "Si se cierra",
     "straitPost": "",
-    "close": "CERRAR"
+    "close": "CERRAR",
+    "tracePre": "Ruta:",
+    "traceOrigin": "país de origen",
+    "traceDest": "destino",
+    "traceHop": "¿otro salto?",
+    "traceReset": "Reiniciar"
   },
   "search": {
     "placeholder": "escribe un producto…",
@@ -112,7 +118,9 @@
     "source": "Fuente: UN Comtrade 2023, importaciones según lo informado por cada importador, HS 4 dígitos, top-10 proveedores por producto. Las participaciones miden dependencia de importaciones, no de producción. Las reexportaciones (ej. vía Hong Kong o Singapur) se cuentan donde desembarcan.",
     "rule": "Un solo proveedor cubre ≥50% de las importaciones",
     "nothingCritical": "nada crítico encontrado",
-    "title": "{country}: puntos únicos de fallo"
+    "title": "{country}: puntos únicos de fallo",
+    "noImportsTitle": "Sin datos de importación.",
+    "noImportsBody": "{country} no informa sus importaciones a Comtrade, así que aquí no se puede medir su dependencia de proveedores."
   },
   "legend": {
     "attack": {
@@ -125,7 +133,12 @@
       "critical": "punto único de falla",
       "country": "el país que estás protegiendo"
     },
-    "title": "Leyenda"
+    "title": "Leyenda",
+    "trace": {
+      "flow": "sentido del comercio",
+      "picked": "países seleccionados"
+    },
+    "noData": "Sin datos"
   },
   "hints": {
     "defend": "Elige un país (o haz clic en uno en el mapa) para ver qué únicos proveedores no puede perder",
@@ -182,7 +195,10 @@
     "sever": "Pulsa CORTAR",
     "scan": "Pulsa ESCANEAR",
     "strait": "Elige un estrecho",
-    "close": "Pulsa CERRAR"
+    "close": "Pulsa CERRAR",
+    "origin": "Clic en el origen",
+    "dest": "Clic en el destino",
+    "hop": "Opcional: otro salto"
   },
   "titleBlock": {
     "fig": "Fig. 1",
@@ -196,7 +212,8 @@
       "Scenario": "Escenario",
       "Embargo": "Embargo",
       "Exposure": "Exposición",
-      "Strait": "Estrecho"
+      "Strait": "Estrecho",
+      "Route": "Ruta"
     }
   },
   "tip": {
@@ -212,7 +229,15 @@
     "clickDefend": "Haz clic para analizar su exposición",
     "clickCut": "Haz clic para cortar este país",
     "clickChoose": "Haz clic para elegirlo como exportador",
-    "clickStrait": "Haz clic para cerrar este estrecho"
+    "clickStrait": "Haz clic para cerrar este estrecho",
+    "traceOrigin": "Haz clic para fijarlo como origen",
+    "traceDest": "Haz clic para fijarlo como destino",
+    "traceHop": "Haz clic para añadir otro salto",
+    "traceNew": "Haz clic para empezar una ruta nueva",
+    "traceSells": "vende {usd} en {n} productos por esta ruta",
+    "traceBuys": "depende ≥50% de este proveedor en {n} productos",
+    "traceVia": "{usd} de sus importaciones se remontan al origen ({n} productos)",
+    "noData": "Sin datos de importación: este país no informa sus importaciones a Comtrade. Aparece como proveedor, pero lo que compra no se ve aquí."
   },
   "straits": {
     "hormuz": {
@@ -296,5 +321,39 @@
     "openConsole": "Abrir la consola Cypher",
     "footer": "Cada número de la app sale de consultas como estas. Abre la consola para leerlas y editarlas.",
     "cached": "ya calculado en esta sesión, servido desde la caché del worker"
+  },
+  "trace": {
+    "pairEyebrow": "Ruta comercial",
+    "chainEyebrow": "Ruta de dos saltos",
+    "exports": "Exportaciones en esta ruta",
+    "products": "{n} productos",
+    "backflow": "En sentido contrario",
+    "backflowSub": "{from} → {to}",
+    "critical": "Dependencias críticas",
+    "criticalSub": "productos en los que {from} cubre ≥50% de lo que importa {to}",
+    "firsts": "Proveedor nº 1",
+    "firstsSub": "productos en los que {from} es el mayor proveedor de {to}",
+    "list": "Qué vende {from} a {to}",
+    "none": "En estos datos {from} no está entre los 10 mayores proveedores de {to} en ningún producto.",
+    "showAll": "Ver los {n} productos",
+    "shareNote": "El % es la parte de las importaciones de ese producto en {to}. Solo constan los productos en los que el origen es uno de los 10 mayores proveedores del importador.",
+    "addHopTitle": "Añade un salto:",
+    "addHopBody": "haz clic en un tercer país para ver qué sigue fluyendo desde {b} y cuánto empieza aquí.",
+    "popHop": "← quitar el último salto (volver a {b})",
+    "chainProducts": "Productos en la ruta",
+    "chainProductsSub": "fluyen {a} → {b} → {c}",
+    "via": "Atribuible al origen",
+    "viaSub": "de lo que {c} compra por esta ruta puede atribuirse a {a}",
+    "chainLead": "De lo que {c} compra a {b}, la mayor parte que se remonta a {a} es {product}: unos {usd}.",
+    "chainList": "Productos que recorren toda la ruta",
+    "viaShort": "vía A",
+    "noneChain": "En estos datos ningún producto recorre la ruta completa.",
+    "showAllProducts": "Ver los {n} productos",
+    "viaNote": "\"vía A\" = parte de {a} en las importaciones de {b} × lo que {c} compra a {b}. Es una estimación proporcional: supone que {b} revende su suministro en la misma mezcla en que lo compra.",
+    "receipt": "El Cypher que han escrito tus clics",
+    "openConsole": "abrir en la consola",
+    "backflowNone": "sin flujos registrados en este sentido",
+    "noReporter": "Sin datos: {to} no informa sus importaciones a Comtrade, así que lo que compra no se ve aquí.",
+    "backflowNoData": "sin datos: {to} no informa sus importaciones a Comtrade"
   }
 }

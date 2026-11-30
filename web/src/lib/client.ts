@@ -1,4 +1,4 @@
-import type { Country, CypherResult, DefendResult, EmbedEvent, ProductHit, RadarRow, RpcResponse, Scenario, StraitScenario, TopProduct, WorkerEvent } from './types'
+import type { ChainResult, Country, CypherResult, DefendResult, PairResult, EmbedEvent, ProductHit, RadarRow, RpcResponse, Scenario, StraitScenario, TopProduct, WorkerEvent } from './types'
 import { AIR_FREIGHT, straitDirs, type StraitId } from './straits'
 import { prepareQuery } from './search-prep'
 
@@ -79,6 +79,8 @@ export class Engine {
   defend = (m: number, min = 0.5) => this.call<DefendResult>('defend', { m, min })
   strait = (id: StraitId, countries: Country[], hs4: string | null = null) =>
     this.call<StraitScenario>('strait', { id, dirs: straitDirs(id, countries), air: AIR_FREIGHT, hs4 })
+  pair = (a: number, b: number) => this.call<PairResult>('pair', { a, b })
+  chain = (a: number, b: number, c: number) => this.call<ChainResult>('chain', { a, b, c })
   topProducts = (x: number) => this.call<TopProduct[]>('topProducts', { x })
   cypher = (query: string, params?: unknown) => this.call<CypherResult>('cypher', { query, params })
 

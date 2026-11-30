@@ -12,9 +12,10 @@ type Props = {
   onSelect: (code: number | null) => void
   onCut: (supplier: number, hs4: string, product: string) => void
   onClose: () => void
+  noImports?: boolean
 }
 
-export default function Defend({ country, result, ms, selected, onSelect, onCut, onClose }: Props) {
+export default function Defend({ country, result, ms, selected, onSelect, onCut, onClose, noImports }: Props) {
   const { t, lang } = useI18n()
   const name = shortCountryI18n(country, lang)
   const [more, setMore] = useState(false)
@@ -38,6 +39,11 @@ export default function Defend({ country, result, ms, selected, onSelect, onCut,
       </div>
 
       <div className="scroll min-h-0 flex-1 px-4 pb-5">
+        {noImports && (
+          <div className="mb-3 border border-dashed border-ink/40 bg-paper/50 px-3 py-2 text-[12px] leading-relaxed text-mute">
+            <b className="text-text">{t('defend.noImportsTitle')}</b> {t('defend.noImportsBody', { country: name })}
+          </div>
+        )}
         <div className="grid grid-cols-2 gap-2">
           <div className="rise border border-ink/20 bg-paper/40 px-3 py-2.5">
             <div className="eyebrow !text-[9.5px]">{t('defend.fragile')}</div>

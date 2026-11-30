@@ -38,6 +38,10 @@ export type EmbargoProduct = { hs4: string; product: string; usd: number; import
 export type EmbargoScenario = { kind: 'embargo'; hit: EmbargoRow[]; products: EmbargoProduct[] }
 export type StraitOrigin = { code: number; name: string; usd: number }
 export type StraitScenario = { kind: 'strait'; id: string; hs4: string | null; cached?: boolean; hit: EmbargoRow[]; products: EmbargoProduct[]; origins: StraitOrigin[] }
+export type PairRow = { hs4: string; product: string; usd: number | null; share: number; rank: number }
+export type PairResult = { kind: 'pair'; fwd: PairRow[]; rev: PairRow[] }
+export type ChainRow = { hs4: string; product: string; usd1: number | null; share1: number; usd2: number | null; share2: number; via: number | null }
+export type ChainResult = { kind: 'chain'; rows: ChainRow[] }
 export type Scenario = ProductScenario | EmbargoScenario
 
 export type RadarRow = {

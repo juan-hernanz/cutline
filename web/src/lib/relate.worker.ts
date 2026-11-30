@@ -201,6 +201,32 @@ WITH x, sum(s.value_usd) AS usd
 RETURN x.code AS code, x.name AS name, usd
 ORDER BY usd DESC LIMIT 12`
 
+/** Route mode, one hop: everything $a sells to $b (only where $a is one of $b's top-10 suppliers for that product). */
+export const Q_PAIR = `
+MATCH (a:Country {code: $a})-[s:SUPPLIES]->(b:Country {code: $b})
+MATCH (p:Product {hs4: s.hs4})
+RETURN s.hs4 AS hs4, p.name AS product, s.value_usd AS usd,
+       s.share_of_importer AS share, s.supplier_rank AS rank
+ORDER BY usd DESC`
+
+/**
+ * Route mode, two hops: products that flow $a → $b → $c.
+ * Both ends are anchored and the legs joined on the product, instead of expanding every export of $b.
+ * via = value of $c's imports from $b attributable to $a (share of $a in $b's supply × what $c buys from $b).
+ */
+export const Q_CHAIN = `
+MATCH (a:Country {code: $a})-[s1:SUPPLIES]->(b:Country {code: $b})
+WITH b, collect(s1) AS legs
+MATCH (b)-[s2:SUPPLIES]->(c:Country {code: $c})
+UNWIND legs AS s1
+WITH s1, s2 WHERE s1.hs4 = s2.hs4
+MATCH (p:Product {hs4: s1.hs4})
+RETURN s1.hs4 AS hs4, p.name AS product,
+       s1.value_usd AS usd1, s1.share_of_importer AS share1,
+       s2.value_usd AS usd2, s2.share_of_importer AS share2,
+       s1.share_of_importer * s2.value_usd AS via
+ORDER BY via DESC`
+
 // ───────────────────────────── engine plumbing ─────────────────────────────
 
 let db: RelateDb | null = null
@@ -402,6 +428,18 @@ const handlers: Record<string, Handler> = {
     straitCache.set(key, data)
     return { data, cypher: qs, params }
   },
+
+  pair: ({ a, b }: { a: number; b: number }) => ({
+    data: { kind: 'pair', fwd: exec(Q_PAIR, { a, b }), rev: exec(Q_PAIR, { a: b, b: a }) },
+    cypher: [clean(Q_PAIR)],
+    params: { a, b },
+  }),
+
+  chain: ({ a, b, c }: { a: number; b: number; c: number }) => ({
+    data: { kind: 'chain', rows: exec(Q_CHAIN, { a, b, c }) },
+    cypher: [clean(Q_CHAIN)],
+    params: { a, b, c },
+  }),
 
   topProducts: ({ x }: { x: number }) => ({ data: exec(Q_TOP_PRODUCTS, { x }), cypher: [clean(Q_TOP_PRODUCTS)] }),
 
