@@ -59,7 +59,7 @@
     "title": "Radar de chokepoints",
     "subtitle": "Dónde el mundo está a un corte de la crisis",
     "toggle": "Alternar radar",
-    "scanned": "Proveedores de los que más de la mitad de sus clientes no pueden prescindir. Haz clic en uno para cortarlo.",
+    "scanned": "Haz clic en uno para simular el corte.",
     "mostMoney": "Más dinero en juego",
     "mostHostages": "Más rehenes (≥80%)",
     "countries": "países ≥50% dependientes",
@@ -146,16 +146,6 @@
     "chooseProduct": "Presiona CORTAR para cortar {country}'s {product}",
     "chooseWhat": "Ahora elige qué deja de exportar {country}"
   },
-  "presets": {
-    "taiwan": "Taiwán · chips",
-    "russia": "Rusia · trigo",
-    "saudi": "Arabia Saudí · petróleo crudo",
-    "ukraine": "Ucrania · aceite de girasol",
-    "china": "China · baterías",
-    "canada": "Canadá · potasa",
-    "india": "India · medicinas",
-    "try": "Prueba:"
-  },
   "console": {
     "cypher": "Consola Cypher",
     "type": "Escribe una consulta Cypher…",
@@ -188,18 +178,6 @@
     "edges": "272k relaciones comerciales conectadas",
     "model": "Modelo de lenguaje (MiniLM, 384-d)",
     "footer": "Base de datos de grafos Relate · funciona entera en esta pestaña · UN Comtrade 2023"
-  },
-  "steps": {
-    "country": "Elige un país",
-    "product": "Elige un producto",
-    "sever": "Pulsa CORTAR",
-    "scan": "Pulsa ESCANEAR",
-    "strait": "Elige un estrecho",
-    "close": "Pulsa CERRAR",
-    "origin": "Clic en el origen",
-    "dest": "Clic en el destino",
-    "hop": "Opcional: otro salto",
-    "confirm": "Lánzalo"
   },
   "titleBlock": {
     "fig": "Fig. 1",
@@ -356,11 +334,5 @@
     "backflowNone": "sin flujos registrados en este sentido",
     "noReporter": "Sin datos: {to} no informa sus importaciones a Comtrade, así que lo que compra no se ve aquí.",
     "backflowNoData": "sin datos: {to} no informa sus importaciones a Comtrade"
-  },
-  "modeDesc": {
-    "attack": "¿Qué pasa si un país deja de exportar un producto?",
-    "strait": "¿Qué pasa si se cierra un paso marítimo?",
-    "defend": "¿De qué proveedores únicos depende un país?",
-    "trace": "¿Qué se vende entre dos países, y a través de un tercero?"
   }
 }

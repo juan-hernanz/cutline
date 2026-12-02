@@ -59,7 +59,7 @@
     "title": "Chokepoint radar",
     "subtitle": "Where the world is one cut away from crisis",
     "toggle": "Toggle radar",
-    "scanned": "Suppliers that over half of their customers can't live without. Click one to cut it.",
+    "scanned": "Click one to simulate the cut.",
     "mostMoney": "Most $ at stake",
     "mostHostages": "Most hostages (≥80%)",
     "countries": "countries ≥50% dependent",
@@ -146,16 +146,6 @@
     "chooseProduct": "Press SEVER to cut {country}'s {product}",
     "chooseWhat": "Now choose what {country} stops exporting"
   },
-  "presets": {
-    "taiwan": "Taiwan · chips",
-    "russia": "Russia · wheat",
-    "saudi": "Saudi Arabia · crude oil",
-    "ukraine": "Ukraine · sunflower oil",
-    "china": "China · batteries",
-    "canada": "Canada · potash",
-    "india": "India · medicines",
-    "try": "Try:"
-  },
   "console": {
     "cypher": "Cypher Console",
     "type": "Type a Cypher query…",
@@ -188,18 +178,6 @@
     "edges": "272k trade relationships wired",
     "model": "Language model (MiniLM, 384-d)",
     "footer": "Relate graph database · runs entirely in this browser tab · UN Comtrade 2023"
-  },
-  "steps": {
-    "country": "Choose a country",
-    "product": "Choose a product",
-    "sever": "Press SEVER",
-    "scan": "Press SCAN",
-    "strait": "Choose a strait",
-    "close": "Press CLOSE",
-    "origin": "Click the origin",
-    "dest": "Click the destination",
-    "hop": "Optional: one more hop",
-    "confirm": "Run it"
   },
   "titleBlock": {
     "fig": "Fig. 1",
@@ -356,11 +334,5 @@
     "backflowNone": "no recorded flows in this direction",
     "noReporter": "No data: {to} does not report its imports to Comtrade, so what it buys is invisible here.",
     "backflowNoData": "no data: {to} does not report its imports to Comtrade"
-  },
-  "modeDesc": {
-    "attack": "What happens if a country stops exporting a product?",
-    "strait": "What happens if a sea passage closes?",
-    "defend": "Which single suppliers does a country depend on?",
-    "trace": "What is sold between two countries, and through a third?"
   }
 }

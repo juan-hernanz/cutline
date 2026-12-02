@@ -9,7 +9,7 @@ import { shortCountryI18n, registerCountries } from './lib/i18n-format'
 import { STRAITS, straitByCode, straitDirs, type StraitId } from './lib/straits'
 import MapCanvas from './components/MapCanvas'
 import Header from './components/Header'
-import ModeBar from './components/ModeBar'
+import Toolbar from './components/Toolbar'
 import type { Mode, Prod, ProductChoice } from './components/Pickers'
 import Radar from './components/Radar'
 import Impact from './components/Impact'
@@ -22,18 +22,6 @@ import Loader from './components/Loader'
 
 const engine = new Engine()
 let bootStarted: Promise<Awaited<ReturnType<Engine['start']>>> | null = null
-
-function getPresets(t: (key: string) => string) {
-  return [
-    { iso3: 'TWN', hs4: '8542', label: t('presets.taiwan') },
-    { iso3: 'RUS', hs4: '1001', label: t('presets.russia') },
-    { iso3: 'SAU', hs4: '2709', label: t('presets.saudi') },
-    { iso3: 'UKR', hs4: '1512', label: t('presets.ukraine') },
-    { iso3: 'CHN', hs4: '8507', label: t('presets.china') },
-    { iso3: 'CAN', hs4: '3104', label: t('presets.canada') },
-    { iso3: 'IND', hs4: '3004', label: t('presets.india') },
-  ]
-}
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
@@ -253,22 +241,7 @@ export default function App() {
     if (product) void runAttack(exporter, product)
   }
 
-  const byIso = useCallback((iso3: string) => countriesRef.current.find((c) => c.iso3 === iso3) ?? null, [])
   const byCode = useCallback((code: number) => countriesRef.current.find((c) => c.code === code) ?? null, [])
-
-  const loadPreset = (iso3: string, hs4: string) => {
-    const c = byIso(iso3)
-    if (!c) return
-    setModeState('attack')
-    setExporter(c)
-    // product name is resolved by a quick graph lookup
-    void engine.cypher('MATCH (p:Product {hs4: $hs4}) RETURN p.name AS name', { hs4 }).then((r) => {
-      const name = String(r.data.rows[0]?.name ?? hs4)
-      const prod = { hs4, name }
-      setProduct(prod)
-      void runAttack(c, prod)
-    })
-  }
 
   const onPickRadar = (r: RadarRow) => {
     const c = byCode(r.code)
@@ -383,7 +356,7 @@ export default function App() {
   return (
     <div className="stage flex h-full flex-col">
       {!gone && <Loader label={t(boot.label, boot.params)} value={boot.value} modelLabel={model.label} modelValue={model.value} modelReady={model.ready} error={bootErr} leaving={ready} />}
-      <Header edges={stats?.supplies ?? 0} lastMs={action?.ms ?? null} onConsole={() => setConsoleOpen((o) => !o)} onWhy={() => setWhyOpen(true)} />
+      <Header mode={mode} setMode={setMode} edges={stats?.supplies ?? 0} lastMs={action?.ms ?? null} onConsole={() => setConsoleOpen((o) => !o)} onWhy={() => setWhyOpen(true)} />
 
       <div className="relative flex min-h-0 flex-1 flex-col gap-3 px-3 pb-3 pt-3 lg:flex-row">
         {/* left: radar */}
@@ -393,61 +366,36 @@ export default function App() {
           </div>
         )}
 
-        {/* map */}
+        {/* centre: the sentence toolbar, then the map sheet */}
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
+        {ready && (
+          <Toolbar
+            engine={engine}
+            modelReady={model.ready}
+            countries={countries}
+            mode={mode}
+            exporter={exporter}
+            onExporter={(c) => {
+              if (scenario) clearResults()
+              setExporter(c)
+              if (mode === 'attack') setProduct(null)
+              if (mode === 'defend') void runDefend(c)
+            }}
+            product={product}
+            setProduct={setProduct}
+            onSever={onSever}
+            busy={busy}
+            strait={straitSel}
+            onStrait={(id) => openStrait(id)}
+            tracePath={tracePath}
+            onTraceAdd={addToTrace}
+            onTraceReset={closeResults}
+          />
+        )}
         <main className="drawing relative min-h-[300px] min-w-0 flex-1 overflow-hidden">
-          {geo && <MapCanvas geo={geo} scene={scene} noData={noData} topInset={170} labelOf={placeLabel} cursor={cursor} onPick={onPick} onHover={(code, x, y) => setTip(code != null ? { code, x, y } : null)} />}
+          {geo && <MapCanvas geo={geo} scene={scene} noData={noData} labelOf={placeLabel} cursor={cursor} onPick={onPick} onHover={(code, x, y) => setTip(code != null ? { code, x, y } : null)} />}
 
-          {ready && (
-            <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex flex-col items-center gap-2">
-              <div className="pointer-events-auto max-w-full">
-                <ModeBar
-                  engine={engine}
-                  modelReady={model.ready}
-                  countries={countries}
-                  mode={mode}
-                  setMode={setMode}
-                  exporter={exporter}
-                  setExporter={(c) => {
-                    if (c && scenario) clearResults()
-                    setExporter(c)
-                    if (mode === 'attack') setProduct(null)
-                  }}
-                  product={product}
-                  setProduct={setProduct}
-                  onSever={onSever}
-                  busy={busy}
-                  strait={straitSel}
-                  setStrait={(id) => {
-                    if (straitRes) clearResults()
-                    setStraitSel(id)
-                  }}
-                  tracePath={tracePath}
-                  onTraceAdd={addToTrace}
-                  onTraceReset={closeResults}
-                  hasResult={hasResult}
-                />
-              </div>
-              <div className="self-start">
-                <Legend mode={scene.mode} results={hasResult} />
-              </div>
-            </div>
-          )}
-
-          {!hasResult && (mode === 'attack' || mode === 'strait') && ready && (
-            <div className="absolute inset-x-0 bottom-4 flex flex-wrap items-center justify-center gap-1.5 px-4 xl:right-[300px]">
-              <span className="text-[11.5px] text-dim">{t('presets.try')}</span>
-              {mode === 'attack' &&
-                getPresets(t).slice(0, 3).map((p) => (
-                  <button key={p.label} className="pill-btn glass" onClick={() => loadPreset(p.iso3, p.hs4)}>{p.label}</button>
-                ))}
-              {STRAITS.map((st) => (
-                <button key={st.id} className="pill-btn glass flex items-center gap-1.5" onClick={() => openStrait(st.id as StraitId)}>
-                  <span className="h-1.5 w-1.5 rotate-45 border border-alive bg-sheet" />
-                  {t(`straits.${st.id}.short`)}
-                </button>
-              ))}
-            </div>
-          )}
+          <Legend mode={scene.mode} results={hasResult} />
 
           {error && <div className="absolute bottom-4 left-4 right-4 rounded-[3px] border border-cut/40 bg-cut/10 px-3 py-2 text-[12.5px] text-cut">{error}</div>}
 
@@ -466,6 +414,7 @@ export default function App() {
 
           <Console open={consoleOpen} onClose={() => setConsoleOpen(false)} engine={engine} statements={action?.statements ?? []} params={action?.params} ms={action?.ms ?? null} label={action?.label ?? ''} />
         </main>
+        </div>
 
         {/* right: result */}
         <div className={`shrink-0 overflow-hidden transition-[width,height,opacity] duration-500 ${hasResult ? 'opacity-100 max-lg:h-[46vh] lg:w-[400px]' : 'opacity-0 max-lg:h-0 lg:w-0'}`}>
@@ -546,8 +495,9 @@ function Legend({ mode, results }: { mode: Scene['mode']; results: boolean }) {
       ? [['line', '#1f4f82', t('legend.defend.in')], ['line', '#c8361f', t('legend.defend.critical')], ['ring', '#1f4f82', t('legend.defend.country')]]
       : [['line', '#1f4f82', t('legend.attack.before')], ['hatch', '#c8361f', t('legend.attack.lost')], ['dash', '#b07a12', t('legend.attack.reroute')]]
   const items = [...modeItems, ['stipple', '#1c2228', t('legend.noData')]]
+  if (!results) return null
   return (
-    <div className="glass pointer-events-none rounded-[2px] px-3 py-2 text-[11px] text-mute">
+    <div className="glass pointer-events-none absolute left-3 top-3 rounded-[2px] px-3 py-2 text-[11px] text-mute">
       <div className="eyebrow mb-1.5 !text-[9px]">{t('legend.title')}</div>
       <div className="flex flex-col gap-y-1">
         {items.map(([kind, c, l]) => (
