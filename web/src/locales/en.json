@@ -334,5 +334,32 @@
     "backflowNone": "no recorded flows in this direction",
     "noReporter": "No data: {to} does not report its imports to Comtrade, so what it buys is invisible here.",
     "backflowNoData": "no data: {to} does not report its imports to Comtrade"
+  },
+  "ask": {
+    "button": "Ask",
+    "placeholder": "Ask anything about world trade…",
+    "send": "Ask",
+    "thinking": "Querying the graph…",
+    "seeCypher": "See the Cypher",
+    "another": "Ask another",
+    "needKey": "Pick an example, or add your own Anthropic key to ask freely.",
+    "noAnswer": "No answer",
+    "useKey": "Free questions need your own Anthropic key (stays in this browser)",
+    "keySaved": "Using your Anthropic key · change",
+    "keyNote": "stays in this browser · Haiku 5.5",
+    "tool": {
+      "find_product": "Search products",
+      "cut_supplier": "Cut supplier",
+      "close_strait": "Close strait",
+      "exposure": "Exposure",
+      "route": "Route",
+      "cypher": "Cypher"
+    }
+  },
+  "welcome": {
+    "lead": "Click a country, or try",
+    "wheat": "Russia ✕ wheat",
+    "hormuz": "Close Hormuz",
+    "chips": "Taiwan ✕ chips"
   }
 }

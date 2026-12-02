@@ -1,7 +1,34 @@
 # Chokepoint: what breaks if country X stops exporting product Y?
 
-Trade-dependency graph on Relate (embedded graph DB). Data: UN Comtrade, annual imports, HS4.
-Status: graph built from 2023 Comtrade data (213 countries, 1,233 HS4 products, 272,753 SUPPLIES). Web viewer running locally on Relate WASM.
+A trade-dependency map built on [Relate](https://github.com/relatedb/relate), the embedded graph database. It runs **entirely in your browser tab**: Relate compiled to WebAssembly, a 384-d MiniLM model in a second worker, no server.
+
+Data: UN Comtrade 2023, HS4 level. 213 countries, 1,233 products, ~272k `SUPPLIES` relationships.
+
+## Try it in 30 seconds
+```bash
+git clone https://github.com/juan-hernanz/chokepoint && cd chokepoint/web
+npm install && npm run fetch-model && npm run sync-data:public && npx vite
+```
+Open http://localhost:5173. The public dataset has import **shares** but no dollar values (Comtrade licence), so magnitudes show as points (1 pt = one product line fully dependent on a supplier). Maintainers with their own Comtrade pull use `npm run dev` for the dollar version.
+
+Click **✦ Ask** and pick an example: the plan is saved, but every query really runs on the graph and paints the map. Free-form questions use a Claude agent (`claude-haiku-5-5`) with your own Anthropic key, stored only in this browser.
+
+## How it maps to the judging criteria
+| Criterion | Where to see it |
+|---|---|
+| Connected context | Every answer is a Cypher traversal over `(Country)-[:SUPPLIES]->(Country)`; "See the Cypher" and the `</> Cypher` console show it; second-order shocks and 2-hop routes need multi-hop traversal. |
+| AI & agents | **Ask**: an agent whose tools are the graph queries (cut a supplier, close a strait, exposure, route, semantic product search, read-only Cypher). Plus MiniLM vector search (`SEARCH ... VECTOR INDEX`) with keyword boost. |
+| Creativity | Straits as edge sets, route mode where clicks write the Cypher, stipple for countries that report no imports. |
+| Usefulness | One sentence per mode, a headline plus 3 numbers per result, shareable links (`#cut=RUS,1001`). |
+| Completeness | EN/ES, offline-capable (OPFS persistence), public dataset, CI deploy to GitHub Pages. |
+
+## Modes
+- **Cut a supplier**: "If Russia stops exporting wheat": who loses supply, who can fill the gap.
+- **Close a strait**: Hormuz, Red Sea, Malacca, Bosporus.
+- **My exposure**: single-supplier dependencies of a country.
+- **Trace a route**: click A, B (and optionally C): trade both ways and the Cypher your clicks wrote.
+
+---
 
 ## Pipeline
 ```bash

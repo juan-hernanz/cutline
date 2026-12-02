@@ -9,6 +9,8 @@ type Props = {
   lastMs: number | null
   onConsole: () => void
   onWhy: () => void
+  onAsk: () => void
+  askOpen: boolean
 }
 
 // each mode shows the pointer it gives you on the map
@@ -20,7 +22,7 @@ const MODES: Array<{ id: Mode; icon: CursorKind; accent: string }> = [
 ]
 
 /** Slim top bar, like any website: brand on the left, the four modes as navigation, tools on the right. */
-export default function Header({ mode, setMode, edges, lastMs, onConsole, onWhy }: Props) {
+export default function Header({ mode, setMode, edges, lastMs, onConsole, onWhy, onAsk, askOpen }: Props) {
   const { t, lang, setLang } = useI18n()
   return (
     <header className="relative z-30 flex flex-wrap items-stretch justify-between gap-x-6 border-b border-ink/20 bg-sheet/80 px-4">
@@ -51,6 +53,9 @@ export default function Header({ mode, setMode, edges, lastMs, onConsole, onWhy 
       </nav>
 
       <div className="flex items-center gap-2 py-2">
+        <button onClick={onAsk} className={`flex h-[28px] items-center gap-1.5 whitespace-nowrap border px-2.5 text-[12px] font-medium transition ${askOpen ? 'border-alive bg-alive text-sheet' : 'border-alive text-alive hover:bg-alive hover:text-sheet'}`}>
+          ✦ {t('ask.button')}
+        </button>
         <button onClick={onWhy} className="flex h-[28px] items-center gap-1.5 whitespace-nowrap border border-alive/50 px-2.5 font-mono text-[11px] text-alive transition hover:bg-alive hover:text-sheet">
           <GraphGlyph /> {t('why.button')}
         </button>

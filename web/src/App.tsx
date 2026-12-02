@@ -3,7 +3,7 @@ import { Engine } from './lib/client'
 import { Geo } from './lib/geo'
 import { emptyScene, type Scene, type SceneArc } from './lib/scene'
 import type { ChainResult, Country, DefendResult, PairResult, ProductScenario, EmbargoScenario, RadarRow, Scenario, StraitScenario } from './lib/types'
-import { pct, usd } from './lib/format'
+import { pct, usd, setDollars } from './lib/format'
 import { useI18n } from './lib/i18n'
 import { shortCountryI18n, registerCountries } from './lib/i18n-format'
 import { STRAITS, straitByCode, straitDirs, type StraitId } from './lib/straits'
@@ -18,6 +18,9 @@ import Strait from './components/Strait'
 import Trace from './components/Trace'
 import GraphWhy from './components/GraphWhy'
 import Console from './components/Console'
+import Ask from './components/Ask'
+import type { Host } from './lib/agent'
+import { shortNameI18n } from './lib/i18n-format'
 import Loader from './components/Loader'
 
 const engine = new Engine()
@@ -34,6 +37,8 @@ let sceneSeq = 1
 
 export default function App() {
   const { t, lang } = useI18n()
+  const langRef = useRef(lang)
+  langRef.current = lang
   const [boot, setBoot] = useState<{ label: string; value: number; params?: Record<string, string | number> }>({ label: 'boot.starting', value: 0 })
   const [model, setModel] = useState<{ label: string; value: number; ready: boolean }>({ label: '', value: 0, ready: false })
   const [bootErr, setBootErr] = useState<string | null>(null)
@@ -69,6 +74,10 @@ export default function App() {
   const [info, setInfo] = useState<Map<number, Tip>>(new Map())
   /** countries that do not report imports to Comtrade: their purchases are invisible in the graph */
   const [noData, setNoData] = useState<Set<number>>(new Set())
+  const [askOpen, setAskOpen] = useState(false)
+  const [askRun, setAskRun] = useState<{ id: string; n: number } | null>(null)
+  const lastRef = useRef<Action | null>(null)
+  const act = (a: Action) => { lastRef.current = a; setAction(a) }
   const countriesRef = useRef<Country[]>([])
   countriesRef.current = countries
 
@@ -79,6 +88,7 @@ export default function App() {
     bootStarted ??= engine.start()
     bootStarted
       .then((b) => {
+        setDollars(b.stats.hasUsd)
         registerCountries(b.countries)
         setCountries(b.countries)
         setStats({ supplies: b.stats.supplies })
@@ -98,7 +108,7 @@ export default function App() {
       .then((r) => {
         setRadar(r.data)
         setRadarMs(r.ms)
-        setAction({ label: 'Radar', statements: r.cypher, params: {}, ms: r.ms })
+        act({ label: 'Radar', statements: r.cypher, params: {}, ms: r.ms })
       })
       .catch((e) => setBootErr(e instanceof Error ? e.message : String(e)))
   }, [])
@@ -166,7 +176,8 @@ export default function App() {
       setScenario({ data, exporter: x, product: p === 'all' ? null : p, ms: r.ms })
       setDefend(null)
       setStraitRes(null)
-      setAction({ label: p === 'all' ? 'Embargo' : 'Scenario', statements: r.cypher, params: { x: x.code, hs4: p === 'all' ? null : p.hs4 }, ms: r.ms })
+      setTraceRes(null)
+      act({ label: p === 'all' ? 'Embargo' : 'Scenario', statements: r.cypher, params: { x: x.code, hs4: p === 'all' ? null : p.hs4 }, ms: r.ms })
       const { scene, info } = buildAttackScene(data, x.code)
       setBaseScene(scene)
       setInfo(info)
@@ -189,7 +200,8 @@ export default function App() {
       setDefend({ data: r.data, country: c, ms: r.ms })
       setScenario(null)
       setStraitRes(null)
-      setAction({ label: 'Exposure', statements: r.cypher, params: { m: c.code, min: 0.5 }, ms: r.ms })
+      setTraceRes(null)
+      act({ label: 'Exposure', statements: r.cypher, params: { m: c.code, min: 0.5 }, ms: r.ms })
       const { scene, info } = buildDefendScene(r.data, c.code)
       setBaseScene(scene)
       setInfo(info)
@@ -202,7 +214,7 @@ export default function App() {
     }
   }, [])
 
-  const runStrait = useCallback(async (id: StraitId, p: Prod | null = null) => {
+  const runStrait = useCallback(async (id: StraitId, p: Prod | null = null): Promise<StraitScenario | null> => {
     setBusy(true)
     setError(null)
     setSelected(null)
@@ -211,14 +223,17 @@ export default function App() {
       setStraitRes({ data: r.data, product: p, ms: r.ms })
       setScenario(null)
       setDefend(null)
-      setAction({ label: 'Strait', statements: r.cypher, params: r.params, ms: r.ms })
+      setTraceRes(null)
+      act({ label: 'Strait', statements: r.cypher, params: r.params, ms: r.ms })
       const exportSide = new Set(straitDirs(id, countriesRef.current).flatMap((d) => d.from ?? []))
       const { scene, info } = buildStraitScene(r.data, !!p, exportSide)
       setBaseScene(scene)
       setInfo(info)
       setRadarOpen(false)
+      return r.data
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
+      return null
     } finally {
       setBusy(false)
     }
@@ -265,7 +280,7 @@ export default function App() {
   }
 
   // ───────── route mode: click countries, the clicks write the Cypher ─────────
-  const runTrace = useCallback(async (path: Country[], rev = false) => {
+  const runTrace = useCallback(async (path: Country[], rev = false): Promise<PairResult | ChainResult | null> => {
     setBusy(true)
     setError(null)
     try {
@@ -275,12 +290,14 @@ export default function App() {
       setScenario(null)
       setDefend(null)
       setStraitRes(null)
-      setAction({ label: 'Route', statements: r.cypher, params: r.params, ms: r.ms })
+      act({ label: 'Route', statements: r.cypher, params: r.params, ms: r.ms })
       const { scene, info } = buildTraceScene(path, r.data, rev)
       setBaseScene(scene)
       setInfo(info)
+      return r.data
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
+      return null
     } finally {
       setBusy(false)
     }
@@ -338,6 +355,84 @@ export default function App() {
     setProduct(null)
   }
 
+  const host: Host = useMemo(() => {
+    const prodName = async (hs4: string): Promise<Prod> => {
+      const r = await engine.cypher('MATCH (p:Product {hs4: $h}) RETURN p.name AS n', { h: hs4 }, true)
+      return { hs4, name: String(r.data.rows[0]?.n ?? hs4) }
+    }
+    return {
+      engine,
+      countries: () => countriesRef.current,
+      last: () => (lastRef.current ? { cypher: lastRef.current.statements, ms: lastRef.current.ms } : null),
+      cut: async (x, hs4) => {
+        setModeState('attack')
+        setExporter(x)
+        if (hs4 === 'all') {
+          setProduct('all')
+          const d = await runAttack(x, 'all')
+          return d ? { data: d as EmbargoScenario } : null
+        }
+        const p = await prodName(hs4)
+        setProduct(p)
+        const d = await runAttack(x, p)
+        return d ? { data: d as ProductScenario, product: shortNameI18n(p.hs4, p.name, langRef.current) } : null
+      },
+      strait: async (id, hs4) => {
+        setModeState('strait')
+        setExporter(null)
+        setStraitSel(id as StraitId)
+        return runStrait(id as StraitId, hs4 ? await prodName(hs4) : null)
+      },
+      exposure: async (c) => {
+        setModeState('defend')
+        setExporter(c)
+        return runDefend(c)
+      },
+      route: async (path) => {
+        setModeState('trace')
+        setTracePath(path)
+        setTraceRev(false)
+        return runTrace(path)
+      },
+    }
+  }, [runAttack, runStrait, runDefend, runTrace])
+
+  // shareable link: the current scenario lives in the URL hash
+  const pendingHash = useRef(/^#(cut|strait|exp|route)=/.test(location.hash))
+  const openedHash = useRef(false)
+  useEffect(() => {
+    if (!ready) return
+    const h = scenario
+      ? `cut=${scenario.exporter.iso3},${scenario.product?.hs4 ?? 'all'}`
+      : straitRes
+        ? `strait=${straitRes.data.id}${straitRes.product ? ',' + straitRes.product.hs4 : ''}`
+        : defend
+          ? `exp=${defend.country.iso3}`
+          : traceRes && tracePath.length >= 2
+            ? `route=${tracePath.map((c) => c.iso3).join(',')}`
+            : ''
+    if (h) pendingHash.current = false
+    else if (pendingHash.current || !openedHash.current) return
+    history.replaceState(null, '', h ? `#${h}` : location.pathname + location.search)
+  }, [ready, scenario, straitRes, defend, traceRes, tracePath])
+
+  // open a shared link
+  useEffect(() => {
+    if (!ready || openedHash.current || !countries.length) return
+    openedHash.current = true
+    const [k, v] = location.hash.replace(/^#/, '').split('=')
+    if (!k || !v) return
+    const [a, ...rest] = v.split(',')
+    const iso = (x: string) => countries.find((c) => c.iso3 === x)
+    if (k === 'cut' && iso(a)) void host.cut(iso(a)!, rest[0] ?? 'all')
+    else if (k === 'strait') void host.strait(a, rest[0] ?? null)
+    else if (k === 'exp' && iso(a)) void host.exposure(iso(a)!)
+    else if (k === 'route') {
+      const path = v.split(',').map(iso).filter((c): c is Country => !!c)
+      if (path.length >= 2) void host.route(path)
+    }
+  }, [ready, countries, host])
+
   const scene: Scene = useMemo(() => ({ ...baseScene, selected }), [baseScene, selected])
 
   const hasResult = !!scenario || !!defend || !!straitRes || !!traceRes
@@ -356,7 +451,7 @@ export default function App() {
   return (
     <div className="stage flex h-full flex-col">
       {!gone && <Loader label={t(boot.label, boot.params)} value={boot.value} modelLabel={model.label} modelValue={model.value} modelReady={model.ready} error={bootErr} leaving={ready} />}
-      <Header mode={mode} setMode={setMode} edges={stats?.supplies ?? 0} lastMs={action?.ms ?? null} onConsole={() => setConsoleOpen((o) => !o)} onWhy={() => setWhyOpen(true)} />
+      <Header mode={mode} setMode={setMode} edges={stats?.supplies ?? 0} lastMs={action?.ms ?? null} onConsole={() => setConsoleOpen((o) => !o)} onWhy={() => setWhyOpen(true)} onAsk={() => setAskOpen((o) => !o)} askOpen={askOpen} />
 
       <div className="relative flex min-h-0 flex-1 flex-col gap-3 px-3 pb-3 pt-3 lg:flex-row">
         {/* left: radar */}
@@ -395,6 +490,17 @@ export default function App() {
         <main className="drawing relative min-h-[300px] min-w-0 flex-1 overflow-hidden">
           {geo && <MapCanvas geo={geo} scene={scene} noData={noData} labelOf={placeLabel} cursor={cursor} onPick={onPick} onHover={(code, x, y) => setTip(code != null ? { code, x, y } : null)} />}
 
+          {ready && !hasResult && !askOpen && !exporter && mode === 'attack' && (
+            <div className="rise pointer-events-auto absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 flex-wrap items-center justify-center gap-2 border border-ink/25 bg-sheet/95 px-3 py-2 shadow-sm">
+              <span className="text-[12.5px] text-mute">{t('welcome.lead')}</span>
+              {(['wheat', 'hormuz', 'chips'] as const).map((id) => (
+                <button key={id} className="pill-btn !text-[12.5px] hover:!border-alive hover:!text-alive" onClick={() => { setAskOpen(true); setAskRun({ id, n: Date.now() }) }}>
+                  {t(`welcome.${id}`)}
+                </button>
+              ))}
+            </div>
+          )}
+
           <Legend mode={scene.mode} results={hasResult} />
 
           {error && <div className="absolute bottom-4 left-4 right-4 rounded-[3px] border border-cut/40 bg-cut/10 px-3 py-2 text-[12.5px] text-cut">{error}</div>}
@@ -409,6 +515,8 @@ export default function App() {
           )}
 
           <TitleBlock edges={stats?.supplies ?? 0} ms={action?.ms ?? null} label={action?.label ?? ''} />
+
+          <Ask open={askOpen} onClose={() => setAskOpen(false)} host={host} onCypher={() => setConsoleOpen(true)} autoRun={askRun} />
 
           <GraphWhy open={whyOpen} onClose={() => setWhyOpen(false)} engine={engine} country={exporter} countries={countries} onConsole={() => { setWhyOpen(false); setConsoleOpen(true) }} />
 
@@ -497,7 +605,7 @@ function Legend({ mode, results }: { mode: Scene['mode']; results: boolean }) {
   const items = [...modeItems, ['stipple', '#1c2228', t('legend.noData')]]
   if (!results) return null
   return (
-    <div className="glass pointer-events-none absolute left-3 top-3 rounded-[2px] px-3 py-2 text-[11px] text-mute">
+    <div className="glass pointer-events-none absolute bottom-3 left-3 rounded-[2px] px-3 py-2 text-[11px] text-mute">
       <div className="eyebrow mb-1.5 !text-[9px]">{t('legend.title')}</div>
       <div className="flex flex-col gap-y-1">
         {items.map(([kind, c, l]) => (

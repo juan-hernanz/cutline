@@ -1,5 +1,9 @@
+/** false in the public build: values are import-share points instead of dollars */
+let dollars = true
+export const setDollars = (v: boolean) => { dollars = v }
 export const usd = (n: number | null | undefined) => {
   if (n == null || !isFinite(n)) return '—'
+  if (!dollars) return `${n.toFixed(n >= 10 ? 0 : 1)} pt`
   const a = Math.abs(n)
   if (a >= 1e12) return `$${(n / 1e12).toFixed(2)}T`
   if (a >= 1e9) return `$${(n / 1e9).toFixed(a >= 1e10 ? 0 : 1)}B`

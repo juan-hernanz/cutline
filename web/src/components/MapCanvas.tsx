@@ -311,7 +311,7 @@ export default function MapCanvas({ geo, scene, onHover, onPick, labelOf, cursor
         const delay = attack ? T_CUT + geo.dist(epi ?? code, code) * WAVE : 0.15 + (epi != null ? geo.dist(epi, code) * 0.9 : 0)
         const a = ease((t - delay) / 0.55)
         if (a <= 0) continue
-        const flash = a < 1 ? 1 : 1 + 0.12 * Math.sin(clock * 2.4 + code)
+        const flash = 1
         if (path) {
           c.fillStyle = sev(sv, (0.08 + 0.32 * sv) * a * flash)
           c.fill(path)
@@ -378,8 +378,8 @@ export default function MapCanvas({ geo, scene, onHover, onPick, labelOf, cursor
             c.lineWidth = 1.1 / k
             c.stroke(path)
           }
-          const ph = (clock * 0.9 + code * 0.13) % 1
-          c.strokeStyle = `rgba(${OCHRE},${(1 - ph) * 0.8 * a})`
+          const ph = clamp((t - T_REROUTE) / 1.4) // one calm ripple, no loop
+          c.strokeStyle = `rgba(${OCHRE},${(1 - ph) * 0.7 * a})`
           c.lineWidth = 1.4 / k
           c.beginPath()
           c.arc(xy[0], xy[1], (5 + 22 * ph * (0.5 + v)) / k, 0, 7)
@@ -396,7 +396,7 @@ export default function MapCanvas({ geo, scene, onHover, onPick, labelOf, cursor
         const quiet = cb.current.noData?.has(epi) ?? false
         if (path) {
           if (!cut) {
-            const pulse = quiet ? 0 : 0.5 + 0.5 * Math.sin(clock * 3)
+            const pulse = quiet ? 0 : 0.5 + 0.5 * Math.sin(clock * 1.4)
             c.fillStyle = `rgba(${BLUE},${0.12 + 0.08 * pulse})`
             c.fill(path)
             c.strokeStyle = `rgba(${BLUE},0.95)`
@@ -487,7 +487,7 @@ export default function MapCanvas({ geo, scene, onHover, onPick, labelOf, cursor
 
       // idle: global threat beacons
       if (sc.mode === 'idle') {
-        sc.threats.forEach((th, i) => {
+        sc.threats.slice(0, 8).forEach((th, i) => {
           if (cb.current.noData?.has(th.code)) return
           const xy = geo.xy(th.code)
           if (!xy) return
@@ -496,8 +496,8 @@ export default function MapCanvas({ geo, scene, onHover, onPick, labelOf, cursor
           c.beginPath()
           c.arc(xy[0], xy[1], base / k, 0, 7)
           c.fill()
-          const ph = (clock * 0.55 + i * 0.37) % 1
-          c.strokeStyle = `rgba(${RED},${(1 - ph) * 0.6})`
+          const ph = (clock * 0.28 + i * 0.37) % 1
+          c.strokeStyle = `rgba(${RED},${(1 - ph) * 0.4})`
           c.lineWidth = 1.2 / k
           c.beginPath()
           c.arc(xy[0], xy[1], (base + 26 * ph) / k, 0, 7)

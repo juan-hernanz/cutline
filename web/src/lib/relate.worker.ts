@@ -6,8 +6,8 @@ import wasmUrl from '@relate/relate-wasm/relate_bg.wasm?url'
 import type { Country, RpcRequest, RpcResponse, WorkerEvent } from './types'
 
 const ctx = self as unknown as DedicatedWorkerGlobalScope
-const STORE = 'opfs://chokepoint-v4' // durable store: second visit skips the 272k-edge import
-const SCHEMA_VERSION = 4
+let STORE = 'opfs://chokepoint-v5' // durable store: second visit skips the 272k-edge import (suffix = data variant)
+const SCHEMA_VERSION = 5
 
 const SCHEMA = [
   'CREATE CONSTRAINT country_iso IF NOT EXISTS FOR (c:Country) REQUIRE c.code IS UNIQUE',
@@ -231,6 +231,7 @@ ORDER BY via DESC`
 
 let db: RelateDb | null = null
 let persistent = false
+let hasUsd = true
 
 function exec(query: string, params?: unknown): Record<string, unknown>[] {
   if (!db) throw new Error('Relate is not ready')
@@ -278,6 +279,10 @@ async function boot() {
   const t0 = performance.now()
   progress('boot.p.engine', 0.02)
   await init({ module_or_path: wasmUrl })
+  // the public dataset ships no dollar values (Comtrade licence): weights fall back to import shares
+  const meta0 = await fetchJson<{ usd: boolean }>('meta.json').catch(() => ({ usd: true }))
+  hasUsd = meta0.usd
+  STORE += hasUsd ? '-usd' : '-pct'
   try {
     db = await RelateDb.open(STORE)
     persistent = true
@@ -317,6 +322,8 @@ async function boot() {
     const [products, supplies] = await Promise.all([fetchJson<Product[]>('products.json'), fetchJson<Edge[]>('supplies.json')])
     // Comtrade lists re-imports as "China supplies China": not a dependency, drop them.
     const edges = supplies.filter((e) => e[0] !== e[1])
+    // no-USD build: one "point" = one product line fully dependent on a supplier (value := import share, importer total := 1)
+    if (!hasUsd) for (const e of edges) { e[3] = e[4]; e[5] = 1 }
 
     for (let i = 0; i < countries.length; i += 500) {
       exec('UNWIND $rows AS r MERGE (c:Country {code: r.code}) SET c.iso3 = r.iso3, c.name = r.name', { rows: countries.slice(i, i + 500) })
@@ -360,6 +367,7 @@ async function boot() {
       products: nProducts,
       supplies: nEdges,
       persistent,
+      hasUsd,
       fromDisk: loadedFromDisk,
       bootMs: Math.round(performance.now() - t0),
     },
@@ -443,7 +451,8 @@ const handlers: Record<string, Handler> = {
 
   topProducts: ({ x }: { x: number }) => ({ data: exec(Q_TOP_PRODUCTS, { x }), cypher: [clean(Q_TOP_PRODUCTS)] }),
 
-  cypher: ({ query, params }: { query: string; params?: unknown }) => {
+  cypher: ({ query, params, readOnly }: { query: string; params?: unknown; readOnly?: boolean }) => {
+    if (readOnly && /\b(create|merge|delete|detach|set|remove|drop|load|call\s+db\.|foreach)\b/i.test(query.replace(/'[^']*'|"[^"]*"/g, ''))) throw new Error('Read-only: write clauses are not allowed')
     const env = execWithColumns(query, params)
     return { data: { columns: env.columns, rows: env.rows.slice(0, 200), total: env.rows.length }, cypher: [query] }
   },

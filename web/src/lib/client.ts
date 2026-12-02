@@ -4,7 +4,7 @@ import { prepareQuery } from './search-prep'
 
 export type Boot = {
   countries: Country[]
-  stats: { countries: number; products: number; supplies: number; persistent: boolean; fromDisk: boolean; bootMs: number }
+  stats: { countries: number; products: number; supplies: number; persistent: boolean; hasUsd: boolean; fromDisk: boolean; bootMs: number }
 }
 export type Traced<T> = { data: T; cypher: string[]; ms: number; params?: unknown }
 
@@ -82,7 +82,7 @@ export class Engine {
   pair = (a: number, b: number) => this.call<PairResult>('pair', { a, b })
   chain = (a: number, b: number, c: number) => this.call<ChainResult>('chain', { a, b, c })
   topProducts = (x: number) => this.call<TopProduct[]>('topProducts', { x })
-  cypher = (query: string, params?: unknown) => this.call<CypherResult>('cypher', { query, params })
+  cypher = (query: string, params?: unknown, readOnly = false) => this.call<CypherResult>('cypher', { query, params, readOnly })
 
   async search(text: string, x: number | null): Promise<Traced<ProductHit[]>> {
     const q = prepareQuery(text)

@@ -1,4 +1,4 @@
-import { cp, mkdir } from 'node:fs/promises'
+import { cp, mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -12,3 +12,4 @@ for (const file of ['countries.json', 'products.json', 'supplies.json']) {
   await cp(join(source, file), join(target, file))
   console.log(`synced ${file} from ${full ? 'graph (full, with USD)' : 'graph_public (no USD)'}`)
 }
+await writeFile(join(target, 'meta.json'), JSON.stringify({ usd: full }))

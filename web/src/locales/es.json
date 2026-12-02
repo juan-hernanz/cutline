@@ -334,5 +334,32 @@
     "backflowNone": "sin flujos registrados en este sentido",
     "noReporter": "Sin datos: {to} no informa sus importaciones a Comtrade, así que lo que compra no se ve aquí.",
     "backflowNoData": "sin datos: {to} no informa sus importaciones a Comtrade"
+  },
+  "ask": {
+    "button": "Preguntar",
+    "placeholder": "Pregunta lo que quieras sobre comercio mundial…",
+    "send": "Preguntar",
+    "thinking": "Consultando el grafo…",
+    "seeCypher": "Ver el Cypher",
+    "another": "Otra pregunta",
+    "needKey": "Elige un ejemplo, o añade tu clave de Anthropic para preguntar libremente.",
+    "noAnswer": "Sin respuesta",
+    "useKey": "Las preguntas libres necesitan tu clave de Anthropic (se queda en este navegador)",
+    "keySaved": "Usando tu clave de Anthropic · cambiar",
+    "keyNote": "se queda en este navegador · Haiku 5.5",
+    "tool": {
+      "find_product": "Buscar producto",
+      "cut_supplier": "Cortar proveedor",
+      "close_strait": "Cerrar estrecho",
+      "exposure": "Exposición",
+      "route": "Ruta",
+      "cypher": "Cypher"
+    }
+  },
+  "welcome": {
+    "lead": "Pincha un país, o prueba",
+    "wheat": "Rusia ✕ trigo",
+    "hormuz": "Cerrar Ormuz",
+    "chips": "Taiwán ✕ chips"
   }
 }

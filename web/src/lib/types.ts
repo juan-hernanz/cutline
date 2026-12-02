@@ -10,7 +10,7 @@ export type WorkerEvent =
   | {
       type: 'ready'
       countries: Country[]
-      stats: { countries: number; products: number; supplies: number; persistent: boolean; fromDisk: boolean; bootMs: number }
+      stats: { countries: number; products: number; supplies: number; persistent: boolean; hasUsd: boolean; fromDisk: boolean; bootMs: number }
     }
   | { type: 'bootError'; message: string }
   | RpcResponse
