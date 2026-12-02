@@ -430,7 +430,7 @@ export default function MapCanvas({ geo, scene, onHover, onPick, labelOf, cursor
             c.moveTo(xy[0], xy[1] + 6 / k); c.lineTo(xy[0], xy[1] + R)
             c.stroke()
             for (let i = 0; i < 3; i++) {
-              const ph = ((clock * 1.2 + i / 3) % 1)
+              const ph = ((clock * 0.6 + i / 3) % 1)
               c.strokeStyle = `rgba(${BLUE},${(1 - ph) * 0.7})`
               c.lineWidth = 1 / k
               c.beginPath()
@@ -440,7 +440,7 @@ export default function MapCanvas({ geo, scene, onHover, onPick, labelOf, cursor
           } else if (cut) {
             // shockwave
             const dt = t - T_CUT
-            for (let i = 0; i < 2; i++) {
+            for (let i = 0; i < 1; i++) {
               const r = (dt - i * 0.22) / WAVE
               if (r < 0 || r > 1.2) continue
               c.strokeStyle = `rgba(${RED},${0.7 * (1 - clamp(r / 1.2))})`
@@ -467,7 +467,7 @@ export default function MapCanvas({ geo, scene, onHover, onPick, labelOf, cursor
             c.stroke()
           } else if (sc.mode === 'defend') {
             for (let i = 0; i < 3; i++) {
-              const ph = (clock * 0.7 + i / 3) % 1
+              const ph = (clock * 0.4 + i / 3) % 1
               c.strokeStyle = `rgba(${BLUE},${(1 - ph) * 0.75})`
               c.lineWidth = 1.4 / k
               c.beginPath()

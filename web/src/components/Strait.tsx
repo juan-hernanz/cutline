@@ -4,6 +4,7 @@ import { int, pct, usd } from '../lib/format'
 import { shortCountryI18n, shortNameI18n } from '../lib/i18n-format'
 import { useI18n } from '../lib/i18n'
 import type { Prod } from './Pickers'
+import Headline from './Headline'
 
 type Props = {
   data: StraitScenario
@@ -15,17 +16,6 @@ type Props = {
   onClose: () => void
 }
 
-function Stat({ label, value, sub, tone = 'text' }: { label: string; value: string; sub?: string; tone?: 'text' | 'cut' | 'strain' }) {
-  const color = { text: 'text-text', cut: 'text-cut', strain: 'text-strain' }[tone]
-  return (
-    <div className="rise border border-ink/20 bg-paper/40 px-3 py-2.5">
-      <div className="eyebrow !text-[9.5px]">{label}</div>
-      <div className={`num mt-1 text-[24px] font-semibold leading-none ${color}`}>{value}</div>
-      {sub && <div className="mt-1.5 text-[11px] leading-snug text-mute">{sub}</div>}
-    </div>
-  )
-}
-
 export default function Strait({ data, product, ms, selected, onSelect, onDrill, onClose }: Props) {
   const { t, lang } = useI18n()
   const [showAll, setShowAll] = useState(false)
@@ -34,7 +24,6 @@ export default function Strait({ data, product, ms, selected, onSelect, onDrill,
   const lines = data.hit.reduce((s, r) => s + r.crippled, 0)
   const pairs = data.hit.reduce((s, r) => s + r.products, 0)
   const heavy = product ? data.hit.filter((r) => r.share >= 0.5).length : data.hit.filter((r) => r.share >= 0.1).length
-  const top = data.origins[0]
   const rows = showAll ? data.hit : data.hit.slice(0, 6)
 
   return (
@@ -66,12 +55,9 @@ export default function Strait({ data, product, ms, selected, onSelect, onDrill,
           <button className="mb-3 text-[12px] text-alive hover:underline" onClick={() => onDrill(null)}>{t('strait.allProducts')}</button>
         )}
 
-        <div className="grid grid-cols-2 gap-2">
-          <Stat label={t('strait.blocked')} value={usd(lost)} sub={t('strait.importers', { n: data.hit.length })} tone="cut" />
-          <Stat label={t('strait.hit')} value={String(heavy)} sub={t(product ? 'strait.hitSubProduct' : 'strait.hitSub')} />
-          <Stat label={t('strait.lines')} value={int(lines)} sub={t('strait.linesSub')} tone={lines ? 'cut' : 'text'} />
-          <Stat label={t('strait.trapped')} value={top ? usd(top.usd) : '—'} sub={top ? t('strait.trappedSub', { country: shortCountryI18n(top.name, lang) }) : ''} tone="strain" />
-        </div>
+        <Headline big={String(data.hit.length)} sub={`${t('strait.blocked')}: ${usd(lost)} · ${t('strait.lines')}: ${int(lines)}`}>
+          {t('strait.headline', { h: heavy })}
+        </Headline>
 
         <h3 className="eyebrow mt-5 mb-1.5">{t(product ? 'strait.whoSuffersProduct' : 'strait.whoSuffers')}</h3>
         <ul>

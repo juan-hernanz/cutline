@@ -100,7 +100,10 @@
     "crippledOf": "{c}/{n} muy afectados",
     "detail": "Más detalle",
     "source_title": "Fuente de datos",
-    "rampSub": "exportaciones de {country} para cubrir el hueco"
+    "rampSub": "exportaciones de {country} para cubrir el hueco",
+    "headline": "países pierden suministro, {c} de ellos más de la mitad.",
+    "headlineAll": "países pierden suministro; {l} líneas de producto se hunden.",
+    "stranded": "{n} sin otro proveedor"
   },
   "defend": {
     "exposure": "Escaneo de exposición",
@@ -120,7 +123,8 @@
     "nothingCritical": "nada crítico encontrado",
     "title": "{country}: puntos únicos de fallo",
     "noImportsTitle": "Sin datos de importación.",
-    "noImportsBody": "{country} no informa sus importaciones a Comtrade, así que aquí no se puede medir su dependencia de proveedores."
+    "noImportsBody": "{country} no informa sus importaciones a Comtrade, así que aquí no se puede medir su dependencia de proveedores.",
+    "headline": "productos dependen de un único proveedor."
   },
   "legend": {
     "attack": {
@@ -262,7 +266,8 @@
     "whose": "Qué exportaciones quedan atrapadas",
     "allProducts": "← todas las mercancías",
     "model": "Cómo se modela",
-    "air": "Se excluyen los bienes que viajan sobre todo en avión (oro, diamantes, chips, vacunas). No se tienen en cuenta oleoductos ni rutas terrestres, así que es una cota superior."
+    "air": "Se excluyen los bienes que viajan sobre todo en avión (oro, diamantes, chips, vacunas). No se tienen en cuenta oleoductos ni rutas terrestres, así que es una cota superior.",
+    "headline": "importadores cortados, {h} con daño grave."
   },
   "why": {
     "button": "¿Por qué un grafo?",

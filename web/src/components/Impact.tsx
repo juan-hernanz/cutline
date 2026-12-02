@@ -4,6 +4,7 @@ import { int, pct, usd } from '../lib/format'
 import { shortCountryI18n, shortNameI18n } from '../lib/i18n-format'
 import { useI18n } from '../lib/i18n'
 import type { Prod } from './Pickers'
+import Headline from './Headline'
 
 type Props = {
   scenario: Scenario
@@ -14,17 +15,6 @@ type Props = {
   onSelect: (code: number | null) => void
   onDrill: (hs4: string, name: string) => void
   onClose: () => void
-}
-
-function Stat({ label, value, sub, tone = 'text' }: { label: string; value: string; sub?: string; tone?: 'text' | 'cut' | 'strain' | 'alive' }) {
-  const color = { text: 'text-text', cut: 'text-cut', strain: 'text-strain', alive: 'text-alive' }[tone]
-  return (
-    <div className="rise border border-ink/20 bg-paper/40 px-3 py-2.5">
-      <div className="eyebrow !text-[9.5px]">{label}</div>
-      <div className={`num mt-1 text-[24px] font-semibold leading-none ${color}`}>{value}</div>
-      {sub && <div className="mt-1.5 text-[11px] leading-snug text-mute">{sub}</div>}
-    </div>
-  )
 }
 
 export default function Impact({ scenario, exporterName, product, ms, selected, onSelect, onDrill, onClose }: Props) {
@@ -67,16 +57,16 @@ export default function Impact({ scenario, exporterName, product, ms, selected, 
       </div>
 
       <div className="scroll min-h-0 flex-1 px-4 pb-5">
-        <div className="grid grid-cols-2 gap-2">
-          <Stat label={t('impact.trade')} value={usd(summary.lost)} sub={scenario.kind === 'product' ? `${pct(summary.marketShare, 0)} ${t('impact.worldImports')}` : `${t('impact.acrossSuppliers', { count: int(scenario.products.reduce((s, p) => s + p.importers, 0)) })}`} tone="cut" />
-          <Stat label={t('impact.countriesHit')} value={String(summary.n)} sub={scenario.kind === 'product' ? `${summary.crippled} ${t('impact.crippled')}` : `${int(summary.crippled)} ${t('impact.productLines')}`} />
-          {scenario.kind === 'product' && (
-            <>
-              <Stat label={t('impact.noPlanB')} value={String(summary.stranded)} sub={t('impact.importersNo')} tone={summary.stranded ? 'cut' : 'text'} />
-              <Stat label={t('impact.mustRampUp')} value={scenario.strain[0] ? `+${Math.round(scenario.strain[0].strain * 100)}%` : '—'} sub={scenario.strain[0] ? t('impact.rampSub', { country: shortCountryI18n(scenario.strain[0].name, lang) }) : t('impact.noSubstitutes')} tone="strain" />
-            </>
-          )}
-        </div>
+        <Headline
+          big={String(summary.n)}
+          sub={
+            scenario.kind === 'product'
+              ? `${t('impact.trade')}: ${usd(summary.lost)} · ${pct(summary.marketShare, 0)} ${t('impact.worldImports')}${summary.stranded ? ` · ${t('impact.stranded', { n: summary.stranded })}` : ''}`
+              : `${t('impact.trade')}: ${usd(summary.lost)}`
+          }
+        >
+          {scenario.kind === 'product' ? t('impact.headline', { c: summary.crippled }) : t('impact.headlineAll', { l: int(summary.crippled) })}
+        </Headline>
 
         <h3 className="eyebrow mt-5 mb-1.5">{scenario.kind === 'product' ? t('impact.whoLosesSupply') : t('impact.whoHitHardest')}</h3>
         <ul>

@@ -100,7 +100,10 @@
     "crippledOf": "{c}/{n} crippled",
     "detail": "More detail",
     "source_title": "Data source",
-    "rampSub": "{country}'s exports, to cover its share"
+    "rampSub": "{country}'s exports, to cover its share",
+    "headline": "countries lose supply, {c} of them more than half.",
+    "headlineAll": "countries lose supply; {l} product lines collapse.",
+    "stranded": "{n} with no other supplier"
   },
   "defend": {
     "exposure": "Exposure scan",
@@ -120,7 +123,8 @@
     "nothingCritical": "nothing critical found",
     "title": "{country}'s single points of failure",
     "noImportsTitle": "No import data.",
-    "noImportsBody": "{country} does not report its imports to Comtrade, so its dependence on suppliers cannot be measured here."
+    "noImportsBody": "{country} does not report its imports to Comtrade, so its dependence on suppliers cannot be measured here.",
+    "headline": "products hang on a single supplier."
   },
   "legend": {
     "attack": {
@@ -262,7 +266,8 @@
     "whose": "Whose exports are stuck behind it",
     "allProducts": "← all goods",
     "model": "How this is modelled",
-    "air": "Goods that mostly fly (gold, diamonds, chips, vaccines) are excluded. Pipelines and land routes are ignored, so this is an upper bound."
+    "air": "Goods that mostly fly (gold, diamonds, chips, vaccines) are excluded. Pipelines and land routes are ignored, so this is an upper bound.",
+    "headline": "importers cut off, {h} of them badly hit."
   },
   "why": {
     "button": "Why a graph?",

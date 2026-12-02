@@ -3,6 +3,7 @@ import type { DefendResult } from '../lib/types'
 import { pct, usd } from '../lib/format'
 import { shortCountryI18n, shortNameI18n } from '../lib/i18n-format'
 import { useI18n } from '../lib/i18n'
+import Headline from './Headline'
 
 type Props = {
   country: string
@@ -19,7 +20,6 @@ export default function Defend({ country, result, ms, selected, onSelect, onCut,
   const { t, lang } = useI18n()
   const name = shortCountryI18n(country, lang)
   const [more, setMore] = useState(false)
-  const totalCritical = result.suppliers.reduce((s, r) => s + r.criticalUsd, 0)
   const lines = result.suppliers.reduce((s, r) => s + r.critical, 0)
   const top = result.suppliers[0]
   const maxC = Math.max(1, ...result.suppliers.map((s) => s.criticalUsd))
@@ -44,18 +44,9 @@ export default function Defend({ country, result, ms, selected, onSelect, onCut,
             <b className="text-text">{t('defend.noImportsTitle')}</b> {t('defend.noImportsBody', { country: name })}
           </div>
         )}
-        <div className="grid grid-cols-2 gap-2">
-          <div className="rise border border-ink/20 bg-paper/40 px-3 py-2.5">
-            <div className="eyebrow !text-[9.5px]">{t('defend.fragile')}</div>
-            <div className="num mt-1 text-[24px] font-semibold leading-none text-cut">{lines}</div>
-            <div className="mt-1.5 text-[11px] text-mute">{t('defend.eachHangs')}</div>
-          </div>
-          <div className="rise border border-ink/20 bg-paper/40 px-3 py-2.5">
-            <div className="eyebrow !text-[9.5px]">{t('defend.valueAtMercy')}</div>
-            <div className="num mt-1 text-[24px] font-semibold leading-none">{usd(totalCritical)}</div>
-            <div className="mt-1.5 text-[11px] text-mute">{top ? `${shortCountryI18n(top.name, lang)} ${t('defend.alone', { usd: usd(top.criticalUsd) })}` : t('defend.nothingCritical')}</div>
-          </div>
-        </div>
+        <Headline big={String(lines)} sub={top ? `${shortCountryI18n(top.name, lang)} ${t('defend.alone', { usd: usd(top.criticalUsd) })}` : t('defend.nothingCritical')}>
+          {t('defend.headline')}
+        </Headline>
 
         <h3 className="eyebrow mt-5 mb-1.5">{t('defend.suppliers')} {selected != null && <button className="ml-2 normal-case tracking-normal text-alive" onClick={() => onSelect(null)}>{t('defend.showAll')}</button>}</h3>
         <ul>
