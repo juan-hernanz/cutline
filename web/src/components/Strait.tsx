@@ -3,7 +3,7 @@ import type { StraitScenario } from '../lib/types'
 import { int, pct, usd } from '../lib/format'
 import { shortCountryI18n, shortNameI18n } from '../lib/i18n-format'
 import { useI18n } from '../lib/i18n'
-import type { Prod } from './Header'
+import type { Prod } from './Pickers'
 
 type Props = {
   data: StraitScenario

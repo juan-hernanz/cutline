@@ -58,10 +58,12 @@ export class Geo {
   }
 
   /** Fit the projection into a w×h box and rebuild all Path2D objects. */
-  fit(w: number, h: number) {
+  fit(w: number, h: number, top = 0) {
     this.size = { w, h }
     const pad = 8
-    this.projection.fitExtent([[pad, pad], [w - pad, h - pad]], { type: 'FeatureCollection', features: this.geoms } as FeatureCollection)
+    // leave room at the top for the control card, but never squash the map below 55% of the height
+    const t = Math.min(top, h * 0.45)
+    this.projection.fitExtent([[pad, pad + t], [w - pad, h - pad]], { type: 'FeatureCollection', features: this.geoms } as FeatureCollection)
     const path = geoPath(this.projection)
     this.paths.clear()
     const used = new Set<number>()

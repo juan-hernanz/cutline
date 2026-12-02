@@ -8,7 +8,9 @@ import { useI18n } from './lib/i18n'
 import { shortCountryI18n, registerCountries } from './lib/i18n-format'
 import { STRAITS, straitByCode, straitDirs, type StraitId } from './lib/straits'
 import MapCanvas from './components/MapCanvas'
-import Header, { type Mode, type Prod, type ProductChoice } from './components/Header'
+import Header from './components/Header'
+import ModeBar from './components/ModeBar'
+import type { Mode, Prod, ProductChoice } from './components/Pickers'
 import Radar from './components/Radar'
 import Impact from './components/Impact'
 import Defend from './components/Defend'
@@ -378,43 +380,10 @@ export default function App() {
         : mode === 'defend' ? t('tip.clickDefend') : mode === 'strait' ? '' : scenario ? t('tip.clickCut') : t('tip.clickChoose')
   const cursor = mode === 'defend' ? 'cur-shield' : mode === 'trace' ? 'cur-trace' : 'cur-target'
 
-  // which step of the guide the user is on (0-based); null once results are showing
-  const steps =
-    mode === 'trace' ? [t('steps.origin'), t('steps.dest'), t('steps.hop')] : mode === 'defend' ? [t('steps.country'), t('steps.scan')] : mode === 'strait' ? [t('steps.strait'), t('steps.close')] : [t('steps.country'), t('steps.product'), t('steps.sever')]
-  const stepNow = hasResult ? null : mode === 'trace' ? Math.min(2, tracePath.length) : mode === 'defend' ? (exporter ? 1 : 0) : mode === 'strait' ? (straitSel ? 1 : 0) : !exporter ? 0 : product ? 2 : 1
-
   return (
     <div className="stage flex h-full flex-col">
       {!gone && <Loader label={t(boot.label, boot.params)} value={boot.value} modelLabel={model.label} modelValue={model.value} modelReady={model.ready} error={bootErr} leaving={ready} />}
-      <Header
-        engine={engine}
-        modelReady={model.ready}
-        countries={countries}
-        mode={mode}
-        setMode={setMode}
-        exporter={exporter}
-        setExporter={(c) => {
-          if (c && scenario) clearResults()
-          setExporter(c)
-          if (mode === 'attack') setProduct(null)
-        }}
-        product={product}
-        setProduct={setProduct}
-        onSever={onSever}
-        busy={busy}
-        edges={stats?.supplies ?? 0}
-        lastMs={action?.ms ?? null}
-        onConsole={() => setConsoleOpen((o) => !o)}
-        onWhy={() => setWhyOpen(true)}
-        strait={straitSel}
-        setStrait={(id) => {
-          if (straitRes) clearResults()
-          setStraitSel(id)
-        }}
-        tracePath={tracePath}
-        onTraceAdd={addToTrace}
-        onTraceReset={closeResults}
-      />
+      <Header edges={stats?.supplies ?? 0} lastMs={action?.ms ?? null} onConsole={() => setConsoleOpen((o) => !o)} onWhy={() => setWhyOpen(true)} />
 
       <div className="relative flex min-h-0 flex-1 flex-col gap-3 px-3 pb-3 pt-3 lg:flex-row">
         {/* left: radar */}
@@ -426,18 +395,41 @@ export default function App() {
 
         {/* map */}
         <main className="drawing relative min-h-[300px] min-w-0 flex-1 overflow-hidden">
-          {geo && <MapCanvas geo={geo} scene={scene} noData={noData} labelOf={placeLabel} cursor={cursor} onPick={onPick} onHover={(code, x, y) => setTip(code != null ? { code, x, y } : null)} />}
+          {geo && <MapCanvas geo={geo} scene={scene} noData={noData} topInset={170} labelOf={placeLabel} cursor={cursor} onPick={onPick} onHover={(code, x, y) => setTip(code != null ? { code, x, y } : null)} />}
 
-          {ready && stepNow != null && (
-            <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-center px-4">
-              <ol className="glass rise flex items-center gap-0.5 rounded-[2px] px-1 py-1 text-[12.5px]">
-                {steps.map((label, i) => (
-                  <li key={label} className={`flex items-center gap-2 px-3 py-1 transition ${i === stepNow ? 'bg-ink/[0.07] text-text' : i < stepNow ? 'text-alive' : 'text-dim'}`}>
-                    <span className={`num grid h-4 w-4 place-items-center rounded-full text-[10px] font-semibold ${i === stepNow ? 'bg-alive text-sheet' : i < stepNow ? 'bg-alive/20' : 'bg-ink/10'}`}>{i < stepNow ? '✓' : i + 1}</span>
-                    {label}
-                  </li>
-                ))}
-              </ol>
+          {ready && (
+            <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex flex-col items-center gap-2">
+              <div className="pointer-events-auto max-w-full">
+                <ModeBar
+                  engine={engine}
+                  modelReady={model.ready}
+                  countries={countries}
+                  mode={mode}
+                  setMode={setMode}
+                  exporter={exporter}
+                  setExporter={(c) => {
+                    if (c && scenario) clearResults()
+                    setExporter(c)
+                    if (mode === 'attack') setProduct(null)
+                  }}
+                  product={product}
+                  setProduct={setProduct}
+                  onSever={onSever}
+                  busy={busy}
+                  strait={straitSel}
+                  setStrait={(id) => {
+                    if (straitRes) clearResults()
+                    setStraitSel(id)
+                  }}
+                  tracePath={tracePath}
+                  onTraceAdd={addToTrace}
+                  onTraceReset={closeResults}
+                  hasResult={hasResult}
+                />
+              </div>
+              <div className="self-start">
+                <Legend mode={scene.mode} results={hasResult} />
+              </div>
             </div>
           )}
 
@@ -458,8 +450,6 @@ export default function App() {
           )}
 
           {error && <div className="absolute bottom-4 left-4 right-4 rounded-[3px] border border-cut/40 bg-cut/10 px-3 py-2 text-[12.5px] text-cut">{error}</div>}
-
-          <Legend mode={scene.mode} results={hasResult} />
 
           {tip && (
             <div className="pointer-events-none fixed z-40 max-w-[260px] border border-ink/40 bg-sheet px-3 py-2 text-[12px] shadow-[2px_2px_0_rgba(28,34,40,0.12)]" style={{ left: Math.min(tip.x + 14, window.innerWidth - 280), top: tip.y + 14 }}>
@@ -557,7 +547,7 @@ function Legend({ mode, results }: { mode: Scene['mode']; results: boolean }) {
       : [['line', '#1f4f82', t('legend.attack.before')], ['hatch', '#c8361f', t('legend.attack.lost')], ['dash', '#b07a12', t('legend.attack.reroute')]]
   const items = [...modeItems, ['stipple', '#1c2228', t('legend.noData')]]
   return (
-    <div className="glass pointer-events-none absolute left-3 top-3 rounded-[2px] px-3 py-2 text-[11px] text-mute">
+    <div className="glass pointer-events-none rounded-[2px] px-3 py-2 text-[11px] text-mute">
       <div className="eyebrow mb-1.5 !text-[9px]">{t('legend.title')}</div>
       <div className="flex flex-col gap-y-1">
         {items.map(([kind, c, l]) => (

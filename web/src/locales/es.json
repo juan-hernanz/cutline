@@ -198,7 +198,8 @@
     "close": "Pulsa CERRAR",
     "origin": "Clic en el origen",
     "dest": "Clic en el destino",
-    "hop": "Opcional: otro salto"
+    "hop": "Opcional: otro salto",
+    "confirm": "Lánzalo"
   },
   "titleBlock": {
     "fig": "Fig. 1",
@@ -355,5 +356,11 @@
     "backflowNone": "sin flujos registrados en este sentido",
     "noReporter": "Sin datos: {to} no informa sus importaciones a Comtrade, así que lo que compra no se ve aquí.",
     "backflowNoData": "sin datos: {to} no informa sus importaciones a Comtrade"
+  },
+  "modeDesc": {
+    "attack": "¿Qué pasa si un país deja de exportar un producto?",
+    "strait": "¿Qué pasa si se cierra un paso marítimo?",
+    "defend": "¿De qué proveedores únicos depende un país?",
+    "trace": "¿Qué se vende entre dos países, y a través de un tercero?"
   }
 }

@@ -198,7 +198,8 @@
     "close": "Press CLOSE",
     "origin": "Click the origin",
     "dest": "Click the destination",
-    "hop": "Optional: one more hop"
+    "hop": "Optional: one more hop",
+    "confirm": "Run it"
   },
   "titleBlock": {
     "fig": "Fig. 1",
@@ -355,5 +356,11 @@
     "backflowNone": "no recorded flows in this direction",
     "noReporter": "No data: {to} does not report its imports to Comtrade, so what it buys is invisible here.",
     "backflowNoData": "no data: {to} does not report its imports to Comtrade"
+  },
+  "modeDesc": {
+    "attack": "What happens if a country stops exporting a product?",
+    "strait": "What happens if a sea passage closes?",
+    "defend": "Which single suppliers does a country depend on?",
+    "trace": "What is sold between two countries, and through a third?"
   }
 }

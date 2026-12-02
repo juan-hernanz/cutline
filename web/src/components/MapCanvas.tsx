@@ -22,6 +22,8 @@ type Props = {
   onPick: (code: number | null) => void
   /** countries that do not report imports to Comtrade: drawn stippled, the cartographer's "no data" */
   noData?: Set<number>
+  /** pixels kept free at the top for the control card */
+  topInset?: number
   labelOf?: (name: string) => string
   /** CSS class choosing the pointer for the current selection mode */
   cursor?: string
@@ -90,7 +92,7 @@ const at = (g: Arc, u: number): [number, number] => {
   return [i * i * g.ax + 2 * i * u * g.cx + u * u * g.bx, i * i * g.ay + 2 * i * u * g.cy + u * u * g.by]
 }
 
-export default function MapCanvas({ geo, scene, onHover, onPick, labelOf, cursor = 'cur-target', noData }: Props) {
+export default function MapCanvas({ geo, scene, onHover, onPick, labelOf, cursor = 'cur-target', noData, topInset = 0 }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const sceneRef = useRef(scene)
@@ -130,7 +132,7 @@ export default function MapCanvas({ geo, scene, onHover, onPick, labelOf, cursor
       off.height = canvas.height
       canvas.style.width = `${w}px`
       canvas.style.height = `${h}px`
-      geo.fit(w, h)
+      geo.fit(w, h, topInset)
       s.arcCache.clear()
       s.x *= sx
       s.y *= sy
