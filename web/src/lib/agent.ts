@@ -1,7 +1,7 @@
 import type { Country, DefendResult, EmbargoScenario, PairResult, ChainResult, ProductScenario, StraitScenario } from './types'
 import type { Engine } from './client'
-import { pct } from './format'
-import { shortCountryI18n } from './i18n-format'
+import { pct, shortName } from './format'
+import { shortCountryI18n, shortNameI18n } from './i18n-format'
 
 /**
  * "Ask the graph": an LLM agent whose tools are the app's own graph queries.
@@ -78,7 +78,7 @@ export function summariseExposure(d: DefendResult, country: string) {
   return {
     country,
     single_supplier_dependencies: d.rows.length,
-    top: d.rows.slice(0, 8).map((r) => ({ supplier: r.supplier, product: r.product, share: r3(r.share) })),
+    top: d.rows.slice(0, 8).map((r) => ({ supplier: r.supplier, hs4: r.hs4, product: shortName(r.hs4, r.product), share: r3(r.share) })),
     suppliers_most_critical: d.suppliers.slice(0, 4).map((s) => ({ supplier: s.name, critical_products: s.critical })),
   }
 }
@@ -284,7 +284,7 @@ export function briefing(tool: string, r: any, lang: 'en' | 'es'): string {
       : `Closing ${STRAIT_NAME[r.strait]?.en ?? r.strait} blocks trade to ${r.importers_affected} countries. Hardest hit, as a share of their total imports: ${top(rows, 'v', 4)}.`
   }
   if (tool === 'exposure') {
-    const rows = r.top.slice(0, 3).map((x: any) => `${x.product} ← ${shortC(x.supplier, lang)} (${pct(x.share)})`).join('; ')
+    const rows = r.top.slice(0, 3).map((x: any) => `${shortNameI18n(x.hs4, x.product, lang)} ← ${shortC(x.supplier, lang)} (${pct(x.share)})`).join('; ')
     return es ? `${shortC(r.country, lang)} tiene ${r.single_supplier_dependencies} productos con un único proveedor dominante. Los más críticos: ${rows}.` : `${shortC(r.country, lang)} has ${r.single_supplier_dependencies} products with one dominant supplier. Most critical: ${rows}.`
   }
   return ''
