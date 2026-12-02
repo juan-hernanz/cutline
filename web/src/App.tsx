@@ -150,6 +150,7 @@ export default function App() {
     setTraceRes(null)
     setSelected(null)
     setError(null)
+    setAction(null)
   }, [])
 
   const setMode = (m: Mode) => {

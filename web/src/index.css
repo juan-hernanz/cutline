@@ -145,3 +145,7 @@
 /* the field to fill next: a soft blue ring that breathes, no words needed */
 @keyframes next-ring { 0%,100% { box-shadow: 0 0 0 0 rgba(31,79,130,.0); } 50% { box-shadow: 0 0 0 4px rgba(31,79,130,.16); } }
 .next-ring .field { border-color: var(--color-alive); animation: next-ring 2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

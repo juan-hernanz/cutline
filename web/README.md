@@ -25,3 +25,7 @@ npm run build         # production build
 ## Layout
 `src/lib/relate.worker.ts` (graph + all Cypher), `src/lib/embedder.worker.ts`, `src/lib/client.ts` (RPC), `src/lib/geo.ts` (projection),
 `src/components/MapCanvas.tsx` (animation), `Header` / `Radar` / `Impact` / `Defend` / `Console`.
+
+
+## Ask the graph (agent)
+`src/lib/agent.ts`: tool-use loop (model `claude-haiku-5-5`, direct browser call with the user's key in localStorage). Tools reuse the app's own queries (`Host` in `App.tsx`), so every tool call also paints the map. `EXAMPLES` are saved plans replayed on live data. Public builds (`npm run build:public`) ship share-only data; the worker detects it through `public/data/meta.json`.

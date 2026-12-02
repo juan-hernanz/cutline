@@ -28,11 +28,12 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 
 export function findCountry(list: Country[], q: string, nameOf: (c: Country) => string): Country | null {
   const n = norm(q)
+  const names = (c: Country) => [nameOf(c), shortCountryI18n(c.name, 'es'), shortCountryI18n(c.name, 'en'), c.name].map(norm)
   return (
     list.find((c) => c.iso3.toLowerCase() === n) ??
-    list.find((c) => norm(nameOf(c)) === n || norm(c.name) === n) ??
-    list.find((c) => norm(nameOf(c)).startsWith(n) || norm(c.name).startsWith(n)) ??
-    list.find((c) => norm(nameOf(c)).includes(n) || norm(c.name).includes(n)) ??
+    list.find((c) => names(c).includes(n)) ??
+    list.find((c) => names(c).some((x) => x.startsWith(n))) ??
+    list.find((c) => names(c).some((x) => x.includes(n))) ??
     null
   )
 }
