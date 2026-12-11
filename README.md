@@ -13,6 +13,17 @@ Open http://localhost:5173. The public dataset has import **shares** but no doll
 
 Click **✦ Ask** and pick an example: the plan is saved, but every query really runs on the graph and paints the map. Free-form questions use a Claude agent (`claude-haiku-5-5`) with your own Anthropic key, stored only in this browser.
 
+## Live demo and API key (for judges)
+- Live demo: https://juan-hernanz.github.io/chokepoint/ (no login, runs in your browser; first load imports the graph, a few seconds).
+- **Everything works without any key**: the four modes, the Cypher console, product search, and the four saved **✦ Ask** examples (their plans are stored, but every query runs live on Relate).
+- **Free-form questions in ✦ Ask need an LLM key**: provider **Anthropic**, model **`claude-haiku-5-5`**. Open **✦ Ask**, click "Free questions need your own Anthropic key" at the bottom of the panel, paste your key (`sk-ant-...`). It is kept only in your browser's localStorage and sent only to api.anthropic.com. No key is committed in this repo. The free-form flow is shown working in the demo video.
+
+## What it uses
+- **Relate capabilities:** embedded use via WebAssembly (`@relate/relate-wasm`) in a Web Worker, OPFS persistence, Cypher, vector index (`SEARCH ... VECTOR INDEX`), full-text index, derived relationship layer.
+- **Third party:** UN Comtrade 2023 (source: UN Comtrade; only derived indicators are redistributed, see below), MiniLM-L6-v2 via Transformers.js, React, Vite, Tailwind, d3-geo, world-atlas, i18n-iso-countries.
+- **AI tools:** the app was built with substantial help from Claude Code (Claude). The in-app agent calls the Claude API (Haiku 5.5). Product-name translations to Spanish were machine-generated and audited.
+- All project code was written during the contest period; no earlier project code is reused.
+
 ## How it maps to the judging criteria
 | Criterion | Where to see it |
 |---|---|
@@ -66,3 +77,6 @@ Queries: queries/chokepoint.cypher. Q1 uses hybrid retrieval: MiniLM vector cand
 Do not publish original Comtrade records (repo, browser JSON, sample .rl). Build public artifacts with
 `python scripts/build_graph.py --public ...`: only derived indicators (share_of_importer, supplier_rank, importer_hhi). Cite UN Comtrade.
 Keep data/raw and any non-public graph local (see .gitignore). Terms: https://uncomtrade.org/docs/re-dissemination-of-data/ , https://comtradeplus.un.org/en/license-agreement
+
+## License
+Code: MIT (see LICENSE). Data: derived indicators computed from UN Comtrade (https://comtradeplus.un.org); original Comtrade records (values in USD) are not redistributed in this repository.
