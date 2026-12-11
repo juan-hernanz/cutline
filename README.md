@@ -26,6 +26,9 @@ Click **✦ Ask** and pick an example: the plan is saved, but every query really
 - **AI tools:** the app was built with substantial help from Claude Code (Claude). The in-app agent calls the Claude API (Haiku 5.5). Product-name translations to Spanish were machine-generated and audited.
 - All project code was written during the contest period; no earlier project code is reused.
 
+## See the saved graph
+Open the demo, run any scenario, then reload the page: the loader says "Reopened from local storage" and the same scenario comes back, because the graph was saved by Relate in the browser. To inspect the store itself, open DevTools, Application, Storage, Origin private file system. The `</> Cypher` button queries it live (try `MATCH ()-[s:SUPPLIES]->() RETURN count(s)`).
+
 ## How it maps to the judging criteria
 | Criterion | Where to see it |
 |---|---|
