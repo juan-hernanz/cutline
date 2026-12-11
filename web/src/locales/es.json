@@ -273,7 +273,7 @@
     "button": "¿Por qué un grafo?",
     "eyebrow": "Nota técnica 01",
     "title": "¿Por qué hace falta una base de datos de grafos?",
-    "lead": "Chokepoint va de relaciones: quién suministra a quién, qué y cuánto. En un grafo esas relaciones se guardan como aristas y la base de datos las recorre directamente. Cada pregunta de esta app es un camino por la red comercial, y Relate la responde en milisegundos dentro de esta pestaña.",
+    "lead": "Cutline va de relaciones: quién suministra a quién, qué y cuánto. En un grafo esas relaciones se guardan como aristas y la base de datos las recorre directamente. Cada pregunta de esta app es un camino por la red comercial, y Relate la responde en milisegundos dentro de esta pestaña.",
     "figCaption": "Fig. 2: El modelo de datos. Los países son nodos; cada arista SUPPLIES lleva el producto (HS4) y la parte del suministro del importador. La línea roja discontinua es una dependencia que ninguna fila de una tabla muestra por sí sola.",
     "figYou": "Tú",
     "figHidden": "dependencia oculta: 2 saltos, sin comercio directo",

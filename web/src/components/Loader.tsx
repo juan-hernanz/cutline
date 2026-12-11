@@ -21,7 +21,7 @@ export default function Loader({ label, value, modelLabel, modelValue, modelRead
     >
       <div className="rise flex items-center gap-3">
         <Mark size={40} />
-        <h1 className="text-[40px] leading-none">Chokepoint</h1>
+        <h1 className="text-[40px] leading-none">Cutline</h1>
       </div>
       <p className="rise mt-3 max-w-md text-center font-serif text-[17px] italic text-mute" style={{ animationDelay: '.1s' }}>
         {t('loader.tagline')}

@@ -1,4 +1,4 @@
-# Chokepoint web
+# Cutline web
 
 Cut any country's exports and watch the world's supply chains break. Everything runs in the browser tab:
 Relate (graph DB, WebAssembly) holds the trade graph, MiniLM (Transformers.js) turns what you type into a vector, and a canvas map draws the result.
@@ -11,7 +11,7 @@ npm run build         # production build
 ```
 
 ## What you see
-- **Chokepoint radar**: one Cypher scan over 272k relationships ranks the (exporter, product) pairs that cripple the most countries.
+- **Cutline radar**: one Cypher scan over 272k relationships ranks the (exporter, product) pairs that cripple the most countries.
 - **Cut a supplier**: pick a country and a product (free-text, semantic) or *Everything* for a total embargo. Relate returns who loses supply, who the remaining suppliers are, and the second-order strain on them.
 - **Check my exposure**: pick a country, see the single suppliers it cannot live without.
 - **Cypher console**: every screen is a Cypher statement; open the console to read, edit and run them.

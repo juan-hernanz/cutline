@@ -29,7 +29,7 @@ export default function Header({ mode, setMode, edges, lastMs, onConsole, onWhy,
       <div className="flex items-center gap-2.5 py-2">
         <Mark size={26} />
         <div className="leading-none">
-          <div className="font-serif text-[18px] font-semibold tracking-[-0.01em]">Chokepoint</div>
+          <div className="font-serif text-[18px] font-semibold tracking-[-0.01em]">Cutline</div>
           <div className="eyebrow mt-1 !text-[8.5px] !tracking-[0.18em] text-dim max-md:hidden">{t('header.tagline')}</div>
         </div>
       </div>

@@ -56,7 +56,7 @@
     "embargoMeta": "total embargo: every product line"
   },
   "radar": {
-    "title": "Chokepoint radar",
+    "title": "Cutline radar",
     "subtitle": "Where the world is one cut away from crisis",
     "toggle": "Toggle radar",
     "scanned": "Click one to simulate the cut.",
@@ -273,7 +273,7 @@
     "button": "Why a graph?",
     "eyebrow": "Technical note 01",
     "title": "Why does this need a graph database?",
-    "lead": "Chokepoint is about relationships: who supplies whom, with what, and how much of it. In a graph those relationships are stored as edges and the database walks them directly. Every question in this app is a path through the trade network, and Relate answers it in milliseconds inside this tab.",
+    "lead": "Cutline is about relationships: who supplies whom, with what, and how much of it. In a graph those relationships are stored as edges and the database walks them directly. Every question in this app is a path through the trade network, and Relate answers it in milliseconds inside this tab.",
     "figCaption": "Fig. 2: The data model. Countries are nodes; each SUPPLIES edge carries the product (HS4) and the share of the importer's supply. The red dashed line is a dependency that no single table row shows.",
     "figYou": "You",
     "figHidden": "hidden dependency: 2 hops, no direct trade",

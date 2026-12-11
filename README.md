@@ -1,4 +1,4 @@
-# Chokepoint: what breaks if country X stops exporting product Y?
+# Cutline: what breaks if country X stops exporting product Y?
 
 A trade-dependency map built on [Relate](https://github.com/relatedb/relate), the embedded graph database. It runs **entirely in your browser tab**: Relate compiled to WebAssembly, a 384-d MiniLM model in a second worker, no server.
 
@@ -6,7 +6,7 @@ Data: UN Comtrade 2023, HS4 level. 213 countries, 1,233 products, ~272k `SUPPLIE
 
 ## Try it in 30 seconds
 ```bash
-git clone https://github.com/juan-hernanz/chokepoint && cd chokepoint/web
+git clone https://github.com/juan-hernanz/cutline && cd cutline/web
 npm install && npm run fetch-model && npm run sync-data:public && npx vite
 ```
 Open http://localhost:5173. The public dataset has import **shares** but no dollar values (Comtrade licence), so magnitudes show as points (1 pt = one product line fully dependent on a supplier). Maintainers with their own Comtrade pull use `npm run dev` for the dollar version.
@@ -14,7 +14,7 @@ Open http://localhost:5173. The public dataset has import **shares** but no doll
 Click **✦ Ask** and pick an example: the plan is saved, but every query really runs on the graph and paints the map. Free-form questions use a Claude agent (`claude-haiku-5-5`) with your own Anthropic key, stored only in this browser.
 
 ## Live demo and API key (for judges)
-- Live demo: https://juan-hernanz.github.io/chokepoint/ (no login, runs in your browser; first load imports the graph, a few seconds).
+- Live demo: https://juan-hernanz.github.io/cutline/ (no login, runs in your browser; first load imports the graph, a few seconds).
 - **Everything works without any key**: the four modes, the Cypher console, product search, and the four saved **✦ Ask** examples (their plans are stored, but every query runs live on Relate).
 - **Free-form questions in ✦ Ask need an LLM key**: provider **Anthropic**, model **`claude-haiku-5-5`**. Open **✦ Ask**, click "Free questions need your own Anthropic key" at the bottom of the panel, paste your key (`sk-ant-...`). It is kept only in your browser's localStorage and sent only to api.anthropic.com. No key is committed in this repo. The free-form flow is shown working in the demo video.
 
