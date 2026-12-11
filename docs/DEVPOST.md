@@ -18,7 +18,7 @@ Supply shocks (a wheat embargo, a closed strait, a chip shortage) are connected 
 **Ask** is a tool-using agent (Claude Haiku 5.5). Its tools are the graph queries: cut a supplier, close a strait, exposure, route, semantic product search and read-only Cypher. It plans, runs the queries (visible step by step), the map reacts, and it answers in three sentences using only numbers returned by the graph. Without an API key, saved plans replay against the live graph.
 
 ## Try it
-Demo: <GITHUB PAGES URL> · Repo: https://github.com/juan-hernanz/chokepoint
+Demo: https://juan-hernanz.github.io/chokepoint/ · Repo: https://github.com/juan-hernanz/chokepoint
 Public dataset has import shares only (Comtrade licence); magnitudes show as points.
 
 ## Built with
