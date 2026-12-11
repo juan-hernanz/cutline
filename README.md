@@ -19,6 +19,7 @@ Click **✦ Ask** and pick an example: the plan is saved, but every query really
 - **Free-form questions in ✦ Ask need an LLM key**: provider **Anthropic**, model **`claude-haiku-5-5`**. Open **✦ Ask**, click "Free questions need your own Anthropic key" at the bottom of the panel, paste your key (`sk-ant-...`). It is kept only in your browser's localStorage and sent only to api.anthropic.com. No key is committed in this repo. The free-form flow is shown working in the demo video.
 
 ## What it uses
+- **Relate mode:** the web app opens Relate as a **directory**: `RelateDb.open("opfs://cutline-...")` is a durable store in the browser's origin-private file system (OPFS), so the second visit reopens the graph instantly. If OPFS is unavailable it falls back to an **in-memory** database. The optional Python pipeline (`scripts/load_relate.py`) builds a single-file `.rl` database for offline experiments; the demo does not use it.
 - **Relate capabilities:** embedded use via WebAssembly (`@relate/relate-wasm`) in a Web Worker, OPFS persistence, Cypher, vector index (`SEARCH ... VECTOR INDEX`), full-text index, derived relationship layer.
 - **Third party:** UN Comtrade 2023 (source: UN Comtrade; only derived indicators are redistributed, see below), MiniLM-L6-v2 via Transformers.js, React, Vite, Tailwind, d3-geo, world-atlas, i18n-iso-countries.
 - **AI tools:** the app was built with substantial help from Claude Code (Claude). The in-app agent calls the Claude API (Haiku 5.5). Product-name translations to Spanish were machine-generated and audited.
